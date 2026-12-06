@@ -226,6 +226,25 @@ exports.main = async (event) => {
             return ok({ records: records, family: publicFamily(family, openid) });
         }
 
+        // 生成指向「体验版」的小程序码（长期有效，体验成员可扫）
+        // checkPath=false 允许未发布正式版；envVersion=trial 指向当前体验版。
+        if (action === 'getTrialQrcode') {
+            const wxacode = await cloud.openapi.wxacode.getUnlimited({
+                scene: 'trial',
+                page: 'pages/index/index',
+                checkPath: false,
+                envVersion: 'trial',
+                width: 430,
+            });
+            const buffer = wxacode.buffer || (wxacode.result && wxacode.result.buffer);
+            if (!buffer) return fail('未获取到小程序码图片数据');
+            const uploaded = await cloud.uploadFile({
+                cloudPath: 'qrcode/trial-v2.png',
+                fileContent: buffer,
+            });
+            return ok({ fileID: uploaded.fileID, bytes: buffer.length });
+        }
+
         return fail('未知操作：' + String(action));
     } catch (error) {
         return fail(error && error.message ? error.message : '操作失败，请稍后重试');
