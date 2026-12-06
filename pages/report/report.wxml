@@ -1,0 +1,64 @@
+<view class="page">
+    <view class="month-bar">
+        <view class="month-btn" bindtap="prevMonth">‹</view>
+        <text class="month-title">{{monthText}}月度报告</text>
+        <view class="month-btn" bindtap="nextMonth">›</view>
+    </view>
+
+    <view class="card">
+        <view class="metric-grid">
+            <view class="metric"><text class="metric-label">总支出</text><text class="metric-value expense">¥{{expenseText}}</text></view>
+            <view class="metric"><text class="metric-label">总收入</text><text class="metric-value income">¥{{incomeText}}</text></view>
+            <view class="metric"><text class="metric-label">结余</text><text class="metric-value">¥{{balanceText}}</text></view>
+        </view>
+        <view class="budget-line">
+            <view class="budget-line-head">
+                <text>预算达成率</text>
+                <text class="{{overBudget ? 'danger' : 'success'}}">{{budgetRateText}} · 预算 ¥{{budgetText}}</text>
+            </view>
+            <view class="progress-track"><view class="progress-fill {{overBudget ? 'fill-danger' : ''}}" style="width:{{budgetRateText}};"></view></view>
+            <text class="budget-remaining">{{overBudget ? '已超支' : '剩余'}} ¥{{remainingText}}</text>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="section-head"><text class="section-title">支出分类占比</text></view>
+        <canvas type="2d" id="pieCanvas" class="chart-pie"></canvas>
+        <view class="category-list">
+            <view class="category-line" wx:for="{{categoryList}}" wx:key="name">
+                <view class="color-dot" style="background:{{item.color}};"></view>
+                <text class="category-line-name">{{item.icon}} {{item.name}}</text>
+                <view class="progress-track line-progress"><view class="progress-fill" style="width:{{item.percent}}%;background:{{item.color}};"></view></view>
+                <text class="category-line-amount">¥{{item.amountText}}</text>
+            </view>
+        </view>
+        <view class="top-category">🔥 Top 开销：{{topText}}</view>
+    </view>
+
+    <view class="card">
+        <view class="section-head"><text class="section-title">每日开销趋势</text></view>
+        <canvas type="2d" id="lineCanvas" class="chart-line"></canvas>
+    </view>
+
+    <view class="card">
+        <view class="section-head"><text class="section-title">收入 vs 支出</text></view>
+        <canvas type="2d" id="barCanvas" class="chart-bar"></canvas>
+    </view>
+
+    <view class="card">
+        <view class="section-head">
+            <text class="section-title">储蓄进度</text>
+            <text class="section-more" bindtap="goGoal">去存钱 ›</text>
+        </view>
+        <view class="goal-line">
+            <text class="goal-percent">{{goalText}}</text>
+            <text class="goal-amount">¥{{goalSavedText}} / ¥{{goalTargetText}}</text>
+        </view>
+        <view class="progress-track"><view class="progress-fill fill-orange" style="width:{{goalText}};"></view></view>
+    </view>
+
+    <view class="review-card">
+        <text class="review-title">💡 一句话复盘</text>
+        <text class="review-text">{{suggestion}}</text>
+    </view>
+</view>

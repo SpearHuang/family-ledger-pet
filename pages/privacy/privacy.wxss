@@ -1,0 +1,53 @@
+.tabs {
+    display: flex;
+    padding: 8rpx;
+    margin-bottom: 24rpx;
+    border-radius: 999rpx;
+    background: #e9ede9;
+}
+
+.tab {
+    flex: 1;
+    padding: 16rpx 0;
+    border-radius: 999rpx;
+    color: #646a73;
+    font-size: 27rpx;
+    text-align: center;
+}
+
+.tab.active {
+    background: #22a06b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.para {
+    display: block;
+    margin-top: 28rpx;
+    color: #1f2329;
+    font-size: 27rpx;
+    font-weight: 700;
+}
+
+.para:first-of-type {
+    margin-top: 0;
+}
+
+.text {
+    display: block;
+    margin-top: 12rpx;
+    color: #4e5969;
+    font-size: 25rpx;
+    line-height: 1.85;
+}
+
+.feedback-btn {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-top: 36rpx;
+}

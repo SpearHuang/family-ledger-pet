@@ -1,0 +1,15 @@
+# 依赖包（可通过 npm install 重新安装）
+node_modules/
+
+# WorkBuddy 会话内部数据（含截图、预览二维码等中间产物）
+.workbuddy/
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*

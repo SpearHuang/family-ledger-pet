@@ -1,0 +1,125 @@
+.goal-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40rpx 32rpx;
+    margin-bottom: 24rpx;
+    border-radius: 32rpx;
+    background: linear-gradient(160deg, #fff4d6 0%, #ffe8b8 100%);
+    box-shadow: 0 16rpx 40rpx rgba(168, 107, 0, 0.1);
+}
+
+.pig {
+    font-size: 110rpx;
+}
+
+.goal-name {
+    margin-top: 12rpx;
+    color: #8a5b00;
+    font-size: 28rpx;
+}
+
+.goal-percent {
+    margin-top: 8rpx;
+    color: #a86b00;
+    font-size: 76rpx;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.hero-progress {
+    width: 100%;
+    height: 20rpx;
+    margin-top: 20rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.65);
+    overflow: hidden;
+}
+
+.hero-fill {
+    height: 100%;
+    border-radius: 999rpx;
+    background: linear-gradient(90deg, #ffb300, #ff8f00);
+}
+
+.goal-amounts {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 18rpx;
+    color: #8a5b00;
+    font-size: 24rpx;
+}
+
+.goal-deadline {
+    margin-top: 12rpx;
+    color: #a8863d;
+    font-size: 22rpx;
+}
+
+.amount-row {
+    display: flex;
+    align-items: baseline;
+    padding: 16rpx 0 20rpx;
+    border-bottom: 2rpx solid #eef0f2;
+}
+
+.currency {
+    margin-right: 12rpx;
+    font-size: 44rpx;
+    font-weight: 600;
+}
+
+.amount-input {
+    flex: 1;
+    font-size: 58rpx;
+    font-weight: 700;
+    min-height: 76rpx;
+}
+
+.quick-row {
+    display: flex;
+    margin-top: 20rpx;
+}
+
+.quick-item {
+    flex: 1;
+    padding: 14rpx 0;
+    margin-right: 14rpx;
+    border-radius: 14rpx;
+    background: #f6f7f2;
+    color: #4e5969;
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.quick-item:last-child {
+    margin-right: 0;
+}
+
+.save-btn {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-top: 24rpx;
+}
+
+.node-progress {
+    margin-top: 8rpx;
+}
+
+.fill-orange {
+    background: #ffb300 !important;
+}
+
+.node-tip {
+    display: block;
+    margin-top: 16rpx;
+    color: #8f959e;
+    font-size: 23rpx;
+    line-height: 1.7;
+}

@@ -1,0 +1,297 @@
+.type-switch {
+    display: flex;
+    padding: 8rpx;
+    margin-bottom: 24rpx;
+    border-radius: 999rpx;
+    background: #e9ede9;
+}
+
+.type-item {
+    flex: 1;
+    padding: 18rpx 0;
+    border-radius: 999rpx;
+    color: #646a73;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.type-item.active.expense {
+    background: #ff8a65;
+    color: #ffffff;
+    box-shadow: 0 8rpx 18rpx rgba(255, 138, 101, 0.25);
+}
+
+.type-item.active.income {
+    background: #22a06b;
+    color: #ffffff;
+    box-shadow: 0 8rpx 18rpx rgba(34, 160, 107, 0.25);
+}
+
+.amount-card {
+    padding-bottom: 36rpx;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 14rpx;
+    color: #4e5969;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.amount-input-wrap {
+    display: flex;
+    align-items: baseline;
+    padding-bottom: 12rpx;
+    border-bottom: 2rpx solid #eef0f2;
+}
+
+.currency {
+    margin-right: 12rpx;
+    color: #1f2329;
+    font-size: 46rpx;
+    font-weight: 600;
+}
+
+.amount-input {
+    flex: 1;
+    font-size: 66rpx;
+    font-weight: 700;
+    color: #1f2329;
+    min-height: 88rpx;
+}
+
+.form-error {
+    display: block;
+    margin-top: 12rpx;
+    color: #d4380d;
+    font-size: 24rpx;
+}
+
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10rpx;
+}
+
+.category-item {
+    box-sizing: border-box;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16rpx 10rpx 12rpx;
+    border-radius: 18rpx;
+}
+
+.category-item.selected {
+    background: #eaf6f0;
+}
+
+.category-icon {
+    display: flex;
+    width: 76rpx;
+    height: 76rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22rpx;
+    font-size: 38rpx;
+}
+
+.category-item.selected .category-icon {
+    box-shadow: 0 0 0 4rpx #22a06b;
+}
+
+.category-name {
+    margin-top: 10rpx;
+    color: #4e5969;
+    font-size: 21rpx;
+    text-align: center;
+}
+
+.channel-list {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.channel-item {
+    display: flex;
+    align-items: center;
+    padding: 12rpx 20rpx;
+    margin: 0 16rpx 16rpx 0;
+    border: 2rpx solid #eef0f2;
+    border-radius: 999rpx;
+    color: #4e5969;
+    font-size: 24rpx;
+}
+
+.channel-item.selected {
+    border-color: #22a06b;
+    background: #eaf6f0;
+    color: #22a06b;
+    font-weight: 600;
+}
+
+.channel-icon {
+    margin-right: 8rpx;
+    font-size: 26rpx;
+}
+
+.form-card {
+    padding-top: 8rpx;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    min-height: 96rpx;
+    border-bottom: 2rpx solid #f2f3f5;
+}
+
+.form-row:last-child {
+    border-bottom: 0;
+}
+
+.form-row .field-label {
+    width: 160rpx;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.picker-group {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.picker-box {
+    padding: 10rpx 16rpx;
+    margin-left: 12rpx;
+    border-radius: 12rpx;
+    background: #f6f7f2;
+    color: #4e5969;
+    font-size: 24rpx;
+}
+
+.note-input {
+    flex: 1;
+    color: #1f2329;
+    font-size: 26rpx;
+    text-align: right;
+}
+
+.member-tag {
+    flex: 1;
+    color: #4e5969;
+    font-size: 26rpx;
+    text-align: right;
+}
+
+.save-btn {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    margin-top: 32rpx;
+    height: 92rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.save-tip {
+    margin-top: 16rpx;
+    color: #8f959e;
+    font-size: 22rpx;
+    text-align: center;
+}
+
+.reward-mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(31, 35, 41, 0.55);
+}
+
+.reward-card {
+    box-sizing: border-box;
+    width: 600rpx;
+    padding: 44rpx 36rpx;
+    border-radius: 32rpx;
+    background: #ffffff;
+    text-align: center;
+}
+
+.reward-emoji {
+    font-size: 88rpx;
+}
+
+.reward-title {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 38rpx;
+    font-weight: 700;
+}
+
+.reward-tip {
+    display: block;
+    margin-top: 10rpx;
+    color: #8f959e;
+    font-size: 24rpx;
+}
+
+.reward-numbers {
+    display: flex;
+    margin-top: 28rpx;
+}
+
+.reward-number {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20rpx 0;
+    border-radius: 20rpx;
+    background: #f8faf7;
+}
+
+.reward-number + .reward-number {
+    margin-left: 16rpx;
+}
+
+.reward-value {
+    color: #22a06b;
+    font-size: 44rpx;
+    font-weight: 700;
+}
+
+.reward-label {
+    margin-top: 6rpx;
+    color: #8f959e;
+    font-size: 22rpx;
+}
+
+.reward-extra {
+    margin-top: 14rpx;
+    color: #a86b00;
+    font-size: 24rpx;
+}
+
+.reward-actions {
+    display: flex;
+    margin-top: 32rpx;
+}
+
+.reward-actions button {
+    flex: 1;
+    font-size: 26rpx;
+}
+
+.reward-actions button + button {
+    margin-left: 16rpx;
+}

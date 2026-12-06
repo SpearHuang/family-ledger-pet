@@ -1,0 +1,286 @@
+.month-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8rpx 0 20rpx;
+}
+
+.month-btn {
+    display: flex;
+    width: 72rpx;
+    height: 72rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #22a06b;
+    font-size: 48rpx;
+    box-shadow: 0 6rpx 18rpx rgba(31, 35, 41, 0.06);
+}
+
+.month-center {
+    text-align: center;
+}
+
+.month-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.month-sub {
+    display: block;
+    margin-top: 4rpx;
+    color: #8f959e;
+    font-size: 20rpx;
+}
+
+.summary-card {
+    display: flex;
+    padding: 28rpx 0;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 10rpx 30rpx rgba(31, 35, 41, 0.05);
+}
+
+.summary-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2rpx solid #f0f1f2;
+}
+
+.summary-item:last-child {
+    border-right: 0;
+}
+
+.summary-label {
+    color: #8f959e;
+    font-size: 22rpx;
+}
+
+.summary-value {
+    margin-top: 10rpx;
+    font-size: 28rpx;
+    font-weight: 700;
+}
+
+.summary-value.expense {
+    color: #e05a4f;
+}
+
+.summary-value.income {
+    color: #22a06b;
+}
+
+.filter-card {
+    margin-top: 20rpx;
+    padding: 20rpx 24rpx 32rpx;
+}
+
+.filter-tabs {
+    display: flex;
+    padding: 6rpx;
+    border-radius: 999rpx;
+    background: #f2f4f0;
+}
+
+.filter-tab {
+    flex: 1;
+    padding: 12rpx 0;
+    border-radius: 999rpx;
+    color: #646a73;
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.filter-tab.active {
+    background: #ffffff;
+    color: #22a06b;
+    font-weight: 700;
+    box-shadow: 0 4rpx 12rpx rgba(31, 35, 41, 0.06);
+}
+
+.filter-pickers {
+    display: flex;
+    margin-top: 18rpx;
+}
+
+.picker-box {
+    flex: 1;
+    padding: 14rpx 16rpx;
+    margin-right: 12rpx;
+    border-radius: 14rpx;
+    background: #f6f7f2;
+    color: #4e5969;
+    font-size: 23rpx;
+    text-align: center;
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12rpx 16rpx;
+    border-radius: 14rpx;
+    background: #f6f7f2;
+    font-size: 24rpx;
+}
+
+.today-filter {
+    margin-left: 16rpx;
+    padding: 10rpx 16rpx;
+    border-radius: 999rpx;
+    background: #eaf6f0;
+    color: #22a06b;
+    font-size: 22rpx;
+}
+
+.state-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 28rpx;
+    min-height: 300rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    text-align: center;
+}
+
+.state-icon {
+    font-size: 64rpx;
+    color: #22a06b;
+}
+
+.state-description {
+    margin-top: 12rpx;
+    color: #8f959e;
+    font-size: 24rpx;
+}
+
+.spinner {
+    width: 44rpx;
+    height: 44rpx;
+    border: 6rpx solid #dbe8fb;
+    border-top-color: #22a06b;
+    border-radius: 50%;
+}
+
+.day-group {
+    margin-top: 28rpx;
+}
+
+.day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8rpx 12rpx;
+}
+
+.day-label {
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.day-expense {
+    color: #8f959e;
+    font-size: 22rpx;
+}
+
+.record-card {
+    padding: 8rpx 20rpx;
+}
+
+.record-item {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 0;
+    border-bottom: 2rpx solid #f2f3f5;
+}
+
+.record-item:last-child {
+    border-bottom: 0;
+}
+
+.record-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.record-icon {
+    display: flex;
+    width: 68rpx;
+    height: 68rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+    background: #f6f7f2;
+    font-size: 32rpx;
+}
+
+.record-info {
+    flex: 1;
+    margin-left: 16rpx;
+}
+
+.record-name {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.record-note {
+    display: block;
+    margin-top: 6rpx;
+    color: #8f959e;
+    font-size: 21rpx;
+}
+
+.record-amount {
+    color: #e05a4f;
+    font-size: 28rpx;
+    font-weight: 700;
+}
+
+.record-amount.income {
+    color: #22a06b;
+}
+
+.delete-btn {
+    margin: 0 0 0 12rpx;
+    padding: 0 16rpx;
+    background: #fff0ef;
+    color: #d4380d;
+    font-size: 22rpx;
+    line-height: 52rpx;
+}
+
+.floating-add {
+    position: fixed;
+    right: 36rpx;
+    bottom: 56rpx;
+    box-sizing: border-box;
+    display: flex;
+    width: 100rpx;
+    height: 100rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: #22a06b;
+    color: #ffffff;
+    font-size: 56rpx;
+    line-height: 1;
+    box-shadow: 0 16rpx 28rpx rgba(34, 160, 107, 0.32);
+}
+
+.floating-add-hover {
+    opacity: 0.85;
+}

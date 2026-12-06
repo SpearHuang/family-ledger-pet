@@ -1,0 +1,120 @@
+.profile-card {
+    display: flex;
+    align-items: center;
+    padding: 36rpx 32rpx;
+    border-radius: 28rpx;
+    background: linear-gradient(135deg, #22a06b, #14875a);
+    color: #ffffff;
+    box-shadow: 0 16rpx 36rpx rgba(20, 135, 90, 0.2);
+}
+
+.avatar {
+    display: flex;
+    width: 120rpx;
+    height: 120rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 34rpx;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 76rpx;
+}
+
+.profile-main {
+    flex: 1;
+    margin-left: 24rpx;
+}
+
+.family-name {
+    display: block;
+    font-size: 38rpx;
+    font-weight: 700;
+}
+
+.profile-desc {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    opacity: 0.88;
+}
+
+.stat-strip {
+    display: flex;
+    margin-top: 24rpx;
+    padding: 24rpx 0;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 10rpx 30rpx rgba(31, 35, 41, 0.05);
+}
+
+.strip-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2rpx solid #f0f1f2;
+}
+
+.strip-item:last-child {
+    border-right: 0;
+}
+
+.strip-value {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #22a06b;
+}
+
+.strip-label {
+    margin-top: 8rpx;
+    color: #8f959e;
+    font-size: 21rpx;
+}
+
+.menu-card {
+    box-sizing: border-box;
+    padding: 24rpx 28rpx;
+    margin-top: 24rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 10rpx 30rpx rgba(31, 35, 41, 0.05);
+}
+
+.group-title {
+    margin-bottom: 8rpx;
+    color: #8f959e;
+    font-size: 22rpx;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-top: 2rpx solid #f2f3f5;
+}
+
+.menu-item:first-of-type {
+    border-top: 0;
+}
+
+.menu-icon {
+    width: 52rpx;
+    font-size: 34rpx;
+}
+
+.menu-text {
+    flex: 1;
+    color: #1f2329;
+    font-size: 29rpx;
+}
+
+.menu-arrow {
+    color: #a5abb3;
+    font-size: 34rpx;
+}
+
+.footer-note {
+    margin-top: 32rpx;
+    color: #a5abb3;
+    font-size: 21rpx;
+    text-align: center;
+}

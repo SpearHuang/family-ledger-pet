@@ -1,0 +1,75 @@
+<view class="guide-page">
+    <view class="brand">
+        <view class="brand-logo">🐷</view>
+        <text class="brand-name">记账猫咪</text>
+        <text class="brand-slogan">把记账，变成一家人的养成游戏</text>
+    </view>
+
+    <view class="step-bar">
+        <view class="step-dot {{step >= index ? 'active' : ''}}" wx:for="{{stepTitles}}" wx:key="*this"></view>
+    </view>
+    <text class="step-title">{{stepTitles[step]}}</text>
+
+    <view class="guide-card" wx:if="{{step === 0}}">
+        <view class="intro-item"><text class="intro-icon">✏️</text><view><text class="intro-title">手动记一笔，几秒完成</text><text class="intro-desc">金额、分类、渠道点几下就记录，不上传任何账单。</text></view></view>
+        <view class="intro-item"><text class="intro-icon">🐱</text><view><text class="intro-title">记账喂养宠物</text><text class="intro-desc">每笔记录获得金币和经验，守住预算宠物更开心。</text></view></view>
+        <view class="intro-item"><text class="intro-icon">🏠</text><view><text class="intro-title">装扮家庭小屋</text><text class="intro-desc">储蓄达标、任务完成解锁皮肤与家具，不花真实货币。</text></view></view>
+        <view class="privacy-note">本小程序无法读取微信支付或支付宝账单，所有数据由你手动录入并保存在本机。 <text class="link" bindtap="goPrivacy">查看隐私说明</text></view>
+    </view>
+
+    <view class="guide-card" wx:elif="{{step === 1}}">
+        <view class="form-item">
+            <text class="form-label">家庭名称</text>
+            <input class="form-input" value="{{familyName}}" maxlength="12" bindinput="onFamilyInput" />
+        </view>
+        <view class="form-item">
+            <text class="form-label">本月总预算（元）</text>
+            <input class="form-input" type="digit" value="{{totalBudget}}" bindinput="onTotalInput" placeholder="例如 5000" />
+        </view>
+        <view class="form-item">
+            <text class="form-label">餐饮预算</text>
+            <input class="form-input" type="digit" value="{{foodBudget}}" bindinput="onFoodInput" placeholder="选填" />
+        </view>
+        <view class="form-item">
+            <text class="form-label">生鲜预算</text>
+            <input class="form-input" type="digit" value="{{groceryBudget}}" bindinput="onGroceryInput" placeholder="选填" />
+        </view>
+        <view class="form-item">
+            <text class="form-label">购物预算</text>
+            <input class="form-input" type="digit" value="{{shoppingBudget}}" bindinput="onShoppingInput" placeholder="选填" />
+        </view>
+        <text class="form-hint">之后可在「我的 - 预算设置」随时修改。分类预算用于每周挑战任务。</text>
+    </view>
+
+    <view class="guide-card" wx:elif="{{step === 2}}">
+        <view class="form-item">
+            <text class="form-label">目标名称</text>
+            <input class="form-input" value="{{goalName}}" maxlength="20" bindinput="onGoalNameInput" />
+        </view>
+        <view class="form-item">
+            <text class="form-label">目标金额（元）</text>
+            <input class="form-input" type="digit" value="{{targetAmount}}" bindinput="onTargetInput" placeholder="例如 10000" />
+        </view>
+        <view class="form-item">
+            <text class="form-label">截止月份</text>
+            <picker mode="date" value="{{deadlineDate}}" bindchange="onDeadlineChange"><view class="form-picker">{{deadlineMonth || '请选择（选填）'}} ▾</view></picker>
+        </view>
+        <text class="form-hint">储蓄目标只是记账目标，不承诺任何收益。每完成 10%，宠物获得成长节点。</text>
+    </view>
+
+    <view class="guide-card" wx:else>
+        <view class="pet-grid">
+            <view class="pet-item {{petId === item.id ? 'selected' : ''}}" wx:for="{{pets}}" wx:key="id" data-id="{{item.id}}" bindtap="choosePet">
+                <view class="pet-emoji">{{item.emoji}}</view>
+                <text class="pet-name">{{item.name}}</text>
+                <text class="pet-species">{{item.species}}</text>
+                <text class="pet-desc">{{item.desc}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="guide-actions">
+        <button wx:if="{{step > 0}}" class="ghost-btn" bindtap="prev">上一步</button>
+        <button class="primary-btn" bindtap="next">{{step === 3 ? '完成设置' : '下一步'}}</button>
+    </view>
+</view>

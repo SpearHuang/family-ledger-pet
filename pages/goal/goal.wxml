@@ -1,0 +1,38 @@
+<view class="page">
+    <view class="goal-hero">
+        <view class="pig">🐷</view>
+        <text class="goal-name">{{goal.name}}</text>
+        <text class="goal-percent">{{goal.percentText}}</text>
+        <view class="hero-progress">
+            <view class="hero-fill" style="width:{{progressWidth}};"></view>
+        </view>
+        <view class="goal-amounts">
+            <text>已存 ¥{{goal.savedText || goal.saved}}</text>
+            <text>目标 ¥{{goal.targetText || goal.target}}</text>
+        </view>
+        <text class="goal-deadline" wx:if="{{goal.deadlineMonth}}">截止月份：{{goal.deadlineMonth}}</text>
+    </view>
+
+    <view class="card">
+        <view class="section-head">
+            <text class="section-title">存一笔</text>
+            <text class="section-more" bindtap="editGoal">修改目标 ›</text>
+        </view>
+        <view class="amount-row">
+            <text class="currency">¥</text>
+            <input class="amount-input" type="digit" value="{{amount}}" bindinput="onAmountInput" placeholder="0.00" />
+        </view>
+        <view class="quick-row">
+            <view class="quick-item" wx:for="{{quickAmounts}}" wx:key="*this" data-amount="{{item}}" bindtap="chooseQuick">+{{item}}</view>
+        </view>
+        <button class="primary-btn save-btn" bindtap="save">存入储蓄罐</button>
+    </view>
+
+    <view class="card">
+        <view class="section-head"><text class="section-title">成长节点</text></view>
+        <view class="node-progress">
+            <view class="progress-track"><view class="progress-fill fill-orange" style="width:{{maxWidth}};"></view></view>
+        </view>
+        <text class="node-tip">储蓄目标每完成 10%，宠物获得一次成长节点。当前已解锁 {{nodeCount}} 个节点。储蓄达标后可解锁储蓄主题奖励。</text>
+    </view>
+</view>

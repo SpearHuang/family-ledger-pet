@@ -1,0 +1,81 @@
+<view class="page">
+    <view class="month-bar">
+        <view class="month-btn" bindtap="prevMonth">‹</view>
+        <view class="month-center">
+            <text class="month-title">{{monthText}}</text>
+            <text class="month-sub">左右切换月份</text>
+        </view>
+        <view class="month-btn" bindtap="nextMonth">›</view>
+    </view>
+
+    <view class="summary-card">
+        <view class="summary-item">
+            <text class="summary-label">总支出</text>
+            <text class="summary-value expense">¥{{expenseText}}</text>
+        </view>
+        <view class="summary-item">
+            <text class="summary-label">总收入</text>
+            <text class="summary-value income">¥{{incomeText}}</text>
+        </view>
+        <view class="summary-item">
+            <text class="summary-label">结余</text>
+            <text class="summary-value">¥{{balanceText}}</text>
+        </view>
+    </view>
+
+    <view class="card filter-card">
+        <view class="filter-tabs">
+            <view class="filter-tab {{typeFilter === 'all' ? 'active' : ''}}" data-type="all" bindtap="switchType">全部</view>
+            <view class="filter-tab {{typeFilter === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="switchType">支出</view>
+            <view class="filter-tab {{typeFilter === 'income' ? 'active' : ''}}" data-type="income" bindtap="switchType">收入</view>
+        </view>
+        <view class="filter-pickers">
+            <picker range="{{categoryOptions}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+                <view class="picker-box">{{categoryOptions[categoryIndex]}} ▾</view>
+            </picker>
+            <picker range="{{channelOptions}}" value="{{channelIndex}}" bindchange="onChannelChange">
+                <view class="picker-box">{{channelOptions[channelIndex]}} ▾</view>
+            </picker>
+        </view>
+        <view class="search-row">
+            <input class="search-input" placeholder="搜索备注关键词" value="{{searchNote}}" bindinput="onNoteInput" />
+            <text wx:if="{{todayMode}}" class="today-filter" bindtap="clearToday">今天 ×</text>
+        </view>
+    </view>
+
+    <view class="state-card" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-description">正在加载账目…</text>
+    </view>
+    <view class="state-card" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">○</text>
+        <text class="state-description">这个月还没有符合条件的账目，点右下角记一笔吧</text>
+    </view>
+    <view class="state-card" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-description">账目读取失败</text>
+        <button class="ghost-btn" bindtap="retry">重试</button>
+    </view>
+
+    <view class="day-group" wx:for="{{groups}}" wx:for-item="group" wx:key="day">
+        <view class="day-head">
+            <text class="day-label">{{group.label}}</text>
+            <text class="day-expense">支出 ¥{{group.expenseText}}</text>
+        </view>
+        <view class="card record-card">
+            <view class="record-item" wx:for="{{group.items}}" wx:for-item="item" wx:key="id">
+                <view class="record-main" data-id="{{item.id}}" bindtap="openEdit">
+                    <view class="record-icon">{{item.icon}}</view>
+                    <view class="record-info">
+                        <text class="record-name">{{item.name}}</text>
+                        <text class="record-note">{{item.noteText}} · {{item.timeText}}</text>
+                    </view>
+                    <text class="record-amount {{item.isIncome ? 'income' : ''}}">{{item.isIncome ? '+' : '-'}}¥{{item.amountText}}</text>
+                </view>
+                <button class="delete-btn" size="mini" data-id="{{item.id}}" catchtap="handleDelete">删除</button>
+            </view>
+        </view>
+    </view>
+
+    <view class="floating-add" hover-class="floating-add-hover" bindtap="openCreate">+</view>
+</view>

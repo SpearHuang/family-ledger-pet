@@ -1,0 +1,179 @@
+.task-hero {
+    display: flex;
+    padding: 28rpx 0;
+    margin-bottom: 20rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #e8f5ee, #f6f4dd);
+}
+
+.hero-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-value {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.hero-label {
+    margin-top: 8rpx;
+    color: #7a857e;
+    font-size: 22rpx;
+}
+
+.period-tabs {
+    display: flex;
+    padding: 6rpx;
+    margin-bottom: 12rpx;
+    border-radius: 999rpx;
+    background: #f2f4f0;
+}
+
+.period-tab {
+    flex: 1;
+    padding: 14rpx 0;
+    border-radius: 999rpx;
+    color: #646a73;
+    font-size: 25rpx;
+    text-align: center;
+}
+
+.period-tab.active {
+    background: #22a06b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 2rpx solid #f0f1f2;
+}
+
+.task-item:last-child {
+    border-bottom: 0;
+}
+
+.task-icon {
+    display: flex;
+    width: 76rpx;
+    height: 76rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22rpx;
+    background: #f6f7f2;
+    font-size: 36rpx;
+    flex-shrink: 0;
+}
+
+.task-main {
+    flex: 1;
+    margin-left: 18rpx;
+}
+
+.task-name {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.task-desc {
+    display: block;
+    margin-top: 6rpx;
+    color: #8f959e;
+    font-size: 22rpx;
+}
+
+.task-progress {
+    display: block;
+    margin-top: 6rpx;
+    color: #4e5969;
+    font-size: 21rpx;
+}
+
+.task-reward {
+    display: block;
+    margin-top: 8rpx;
+    color: #a86b00;
+    font-size: 21rpx;
+}
+
+.task-status {
+    padding: 8rpx 16rpx;
+    border-radius: 999rpx;
+    font-size: 21rpx;
+    flex-shrink: 0;
+}
+
+.task-status.pending {
+    background: #f2f3f5;
+    color: #8f959e;
+}
+
+.task-status.ready {
+    background: #fff6dd;
+    color: #a86b00;
+}
+
+.task-status.done {
+    background: #eaf6f0;
+    color: #22a06b;
+}
+
+.task-add {
+    width: 100%;
+    margin-top: 20rpx;
+}
+
+.achievement-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.achievement-item {
+    box-sizing: border-box;
+    width: 31.5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20rpx 8rpx;
+    margin-bottom: 16rpx;
+    border-radius: 20rpx;
+    background: #f7f8f5;
+    opacity: 0.65;
+}
+
+.achievement-item.unlocked {
+    background: #eaf6f0;
+    opacity: 1;
+}
+
+.achievement-icon {
+    font-size: 48rpx;
+}
+
+.achievement-name {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.achievement-desc {
+    margin-top: 6rpx;
+    color: #8f959e;
+    font-size: 19rpx;
+    text-align: center;
+    min-height: 48rpx;
+}
+
+.achievement-reward {
+    margin-top: 8rpx;
+    color: #22a06b;
+    font-size: 20rpx;
+}

@@ -1,0 +1,158 @@
+.tabs {
+    display: flex;
+    padding: 8rpx;
+    margin-bottom: 24rpx;
+    border-radius: 999rpx;
+    background: #e9ede9;
+}
+
+.tab {
+    flex: 1;
+    padding: 16rpx 0;
+    border-radius: 999rpx;
+    color: #646a73;
+    font-size: 27rpx;
+    text-align: center;
+}
+
+.tab.active {
+    background: #22a06b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    min-height: 96rpx;
+    border-bottom: 2rpx solid #f2f3f5;
+}
+
+.form-row:last-of-type {
+    border-bottom: 0;
+}
+
+.field-label {
+    width: 220rpx;
+    color: #4e5969;
+    font-size: 26rpx;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.form-input {
+    flex: 1;
+    color: #1f2329;
+    font-size: 26rpx;
+    text-align: right;
+}
+
+.form-picker {
+    flex: 1;
+    color: #1f2329;
+    font-size: 26rpx;
+    text-align: right;
+}
+
+.field-tip {
+    display: block;
+    margin-top: 16rpx;
+    color: #8f959e;
+    font-size: 22rpx;
+    line-height: 1.6;
+}
+
+.category-budget {
+    display: flex;
+    align-items: center;
+    padding: 14rpx 0;
+    border-bottom: 2rpx solid #f2f3f5;
+}
+
+.category-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    font-size: 26rpx;
+    color: #4e5969;
+}
+
+.category-label text:first-child {
+    margin-right: 14rpx;
+    font-size: 32rpx;
+}
+
+.category-input {
+    width: 180rpx;
+    padding: 12rpx 16rpx;
+    border-radius: 14rpx;
+    background: #f6f7f2;
+    font-size: 24rpx;
+    text-align: right;
+}
+
+.save-btn {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-top: 24rpx;
+}
+
+.action-btn {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-top: 20rpx;
+}
+
+.backup-info {
+    display: block;
+    color: #646a73;
+    font-size: 24rpx;
+    line-height: 1.7;
+}
+
+.backup-tip {
+    display: block;
+    margin-top: 18rpx;
+    color: #8f959e;
+    font-size: 22rpx;
+    line-height: 1.6;
+}
+
+.link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 0;
+    margin-bottom: 12rpx;
+    border-bottom: 2rpx solid #f2f3f5;
+    color: #1f2329;
+    font-size: 28rpx;
+}
+
+.danger-card {
+    border: 2rpx solid #ffd8d6;
+}
+
+.danger-btn {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-top: 20rpx;
+    background: #fff0ef;
+    color: #d4380d;
+    font-size: 28rpx;
+}

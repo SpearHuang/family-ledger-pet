@@ -1,0 +1,78 @@
+<view class="page">
+    <view class="type-switch">
+        <view class="type-item expense {{type === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="switchType">支出</view>
+        <view class="type-item income {{type === 'income' ? 'active' : ''}}" data-type="income" bindtap="switchType">收入</view>
+    </view>
+
+    <view class="card amount-card">
+        <text class="field-label">金额（元）</text>
+        <view class="amount-input-wrap">
+            <text class="currency">¥</text>
+            <input class="amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountInput" focus="{{false}}" />
+        </view>
+        <text class="form-error" wx:if="{{formError}}">{{formError}}</text>
+    </view>
+
+    <view class="card">
+        <view class="section-head">
+            <text class="section-title">选择分类</text>
+            <text class="section-more">{{type === 'expense' ? '支出分类' : '收入分类'}}</text>
+        </view>
+        <view class="category-grid">
+            <view class="category-item {{categoryId === item.id ? 'selected' : ''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCategory">
+                <view class="category-icon" style="background:{{item.color}}20;">{{item.icon}}</view>
+                <text class="category-name">{{item.name}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="section-head"><text class="section-title">支付渠道</text></view>
+        <view class="channel-list">
+            <view class="channel-item {{channel === item.id ? 'selected' : ''}}" wx:for="{{channels}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseChannel">
+                <text class="channel-icon">{{item.icon}}</text>
+                <text>{{item.name}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="card form-card">
+        <view class="form-row">
+            <text class="field-label">交易时间</text>
+            <view class="picker-group">
+                <picker mode="date" value="{{date}}" bindchange="onDateChange"><view class="picker-box">{{date}}</view></picker>
+                <picker mode="time" value="{{time}}" bindchange="onTimeChange"><view class="picker-box">{{time}}</view></picker>
+            </view>
+        </view>
+        <view class="form-row">
+            <text class="field-label">备注</text>
+            <input class="note-input" placeholder="选填，最多 30 字" maxlength="30" value="{{note}}" bindinput="onNoteInput" />
+        </view>
+        <view class="form-row">
+            <text class="field-label">记账成员</text>
+            <view class="member-tag">😊 我</view>
+        </view>
+    </view>
+
+    <button class="primary-btn save-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="save">{{isEdit ? '保存修改' : '完成记账'}}</button>
+    <view class="save-tip">数据仅保存在本机，不上传任何账单信息</view>
+</view>
+
+<view class="reward-mask" wx:if="{{showReward}}">
+    <view class="reward-card">
+        <view class="reward-emoji">🎉</view>
+        <text class="reward-title">{{isEdit ? '已保存' : '记账成功'}}</text>
+        <text class="reward-tip">{{rewardTip}}</text>
+        <view class="reward-numbers">
+            <view class="reward-number"><text class="reward-value">+{{reward.coin}}</text><text class="reward-label">金币 🪙</text></view>
+            <view class="reward-number"><text class="reward-value">+{{reward.exp}}</text><text class="reward-label">经验 ✨</text></view>
+        </view>
+        <view class="reward-extra" wx:if="{{levelUps > 0}}">🎊 宠物升级 {{levelUps}} 级</view>
+        <view class="reward-extra" wx:for="{{achievements}}" wx:key="id">🏅 解锁成就：{{item.name}}</view>
+        <view class="reward-extra" wx:for="{{tasks}}" wx:key="key">🎯 完成任务：{{item.name}}</view>
+        <view class="reward-actions">
+            <button class="ghost-btn" bindtap="keepRecording">继续记账</button>
+            <button class="primary-btn" bindtap="closeReward">完成</button>
+        </view>
+    </view>
+</view>

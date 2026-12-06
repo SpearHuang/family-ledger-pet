@@ -1,0 +1,40 @@
+<view class="page">
+    <view class="tabs">
+        <view class="tab {{activeTab === item.id ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="id" data-tab="{{item.id}}" bindtap="switchTab">{{item.name}}</view>
+    </view>
+
+    <view class="card" wx:if="{{activeTab === 'privacy'}}">
+        <view class="section-head"><text class="section-title">隐私说明</text></view>
+        <text class="para">一、数据存放位置</text>
+        <text class="text">本小程序第一版（V1）的全部账目、预算、储蓄目标与宠物养成进度，仅保存在你当前设备的微信本地缓存中，不会默认上传到任何服务器。</text>
+        <text class="para">二、我们读取哪些信息</text>
+        <text class="text">我们只使用微信静默登录能力获取本机登录凭证，不获取你的头像、昵称、手机号，不读取通讯录、位置、相册或聊天记录。</text>
+        <text class="para">三、关于支付账单</text>
+        <text class="text">本小程序无法读取、也不会尝试读取微信支付个人账单、支付宝账单、云闪付账单或银行卡扣款记录。所有账目均由你手动录入。</text>
+        <text class="para">四、数据丢失与备份</text>
+        <text class="text">卸载小程序、清理微信缓存或更换设备可能导致本地数据丢失。请在「我的 - 数据备份与管理」中定期导出 JSON 备份文件。恢复时请在同页面选择备份文件。</text>
+        <text class="para">五、未来版本的变更</text>
+        <text class="text">若后续版本接入云同步，我们会先更新本隐私说明并明确告知 openid 与账目数据的使用范围，再由你选择是否启用。</text>
+    </view>
+
+    <view class="card" wx:elif="{{activeTab === 'terms'}}">
+        <view class="section-head"><text class="section-title">用户协议</text></view>
+        <text class="para">一、服务性质</text>
+        <text class="text">本小程序是一款家庭记账与轻度养成工具，帮助你记录日常收支、管理预算和储蓄目标，不构成任何投资理财建议。</text>
+        <text class="para">二、虚拟奖励</text>
+        <text class="text">金币、经验、钻石、成就徽章与装扮均为虚拟游戏化元素，仅用于小程序内展示，不兑换真实货币或实物，不开放充值。</text>
+        <text class="para">三、内容合规</text>
+        <text class="text">你不应使用本小程序记录违法违规内容。家庭排行类功能只比较预算达成率与储蓄完成度，不鼓励攀比消费金额。</text>
+        <text class="para">四、免责说明</text>
+        <text class="text">账目数据由你自行录入和保管，请自行核对金额与分类。因本地缓存清理、设备更换等导致的数据丢失，请以你导出的备份为准。</text>
+    </view>
+
+    <view class="card" wx:else>
+        <view class="section-head"><text class="section-title">关于钱包小伙伴</text></view>
+        <text class="text">版本：V1（本地存档版）</text>
+        <text class="text">定位：把记账变成家庭养成小游戏。每一笔理性消费都能喂养记账宠物，预算守住、储蓄达标就能升级宠物形态与小屋。</text>
+        <text class="text">已实现：手动记账、分类与渠道、账本筛选编辑、月度与分类预算、储蓄目标、宠物成长与小屋装扮、任务与成就、月度报告、JSON 备份恢复。</text>
+        <text class="text">后续规划：多设备云同步、家庭成员共享、账单文件导入、截图识别记账等。具体上线时间以实际版本为准。</text>
+        <button class="ghost-btn feedback-btn" bindtap="feedback">意见反馈</button>
+    </view>
+</view>

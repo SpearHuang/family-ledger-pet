@@ -1,0 +1,77 @@
+<view class="page">
+    <view class="pet-hero">
+        <view class="hero-scene">
+            <view class="hero-room">
+                <view class="hero-wall-left"></view>
+                <view class="hero-wall-right"></view>
+                <view class="hero-wall-back"></view>
+                <view class="hero-floor-3d"></view>
+            </view>
+            <view class="hero-wall">{{pet.wallIcon || '🖼️'}}</view>
+            <view class="hero-shadow"></view>
+            <view class="hero-walker">
+                <view class="hero-hat" wx:if="{{pet.skinIcon}}">{{pet.skinIcon}}</view>
+                <view class="hero-pet">{{pet.emoji}}</view>
+            </view>
+            <view class="hero-floor">
+                <view class="hero-furniture">{{pet.furnitureIcon || '🛏️'}}</view>
+                <view class="hero-ornament">{{pet.ornamentIcon || '🧶'}}</view>
+            </view>
+        </view>
+        <view class="pet-summary">
+            <text class="pet-name">{{pet.name}} · {{pet.species}}</text>
+            <text class="pet-sub">Lv.{{pet.level}} {{pet.title}} · {{pet.stageName}}</text>
+            <text class="pet-desc">{{pet.desc}}</text>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="section-head">
+            <text class="section-title">成长进度</text>
+            <text class="section-more" bindtap="showGrowth">查看记录 ›</text>
+        </view>
+        <view class="level-row">
+            <text class="level-text">Lv.{{pet.level}}</text>
+            <view class="progress-track"><view class="progress-fill" style="width:{{pet.expPercent}}%;"></view></view>
+            <text class="level-exp">{{pet.exp}}/{{pet.expNeeded}}</text>
+        </view>
+        <view class="growth-grid">
+            <view class="growth-item"><text class="growth-num">🪙 {{pet.coin}}</text><text class="growth-label">金币</text></view>
+            <view class="growth-item"><text class="growth-num">💎 {{pet.diamond}}</text><text class="growth-label">钻石</text></view>
+            <view class="growth-item"><text class="growth-num">🌱 {{pet.growthNodes}}</text><text class="growth-label">成长节点</text></view>
+            <view class="growth-item"><text class="growth-num">🔥 {{pet.streakDays}}</text><text class="growth-label">连续天数</text></view>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="section-head"><text class="section-title">当前装扮</text></view>
+        <view class="slot-grid">
+            <view class="slot-item" wx:for="{{slots}}" wx:key="id">
+                <view class="slot-icon">{{item.icon || '＋'}}</view>
+                <text class="slot-name">{{item.name}}</text>
+                <text class="slot-value">{{item.display}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="card shop-card">
+        <view class="section-head">
+            <text class="section-title">装扮小铺</text>
+            <text class="section-more">余额 {{pet.coin}} 金币</text>
+        </view>
+        <view class="tabs">
+            <view class="tab {{activeType === item.id ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="id" data-type="{{item.id}}" bindtap="switchTab">{{item.name}}</view>
+        </view>
+        <view class="decor-grid">
+            <view class="decor-item" wx:for="{{decors}}" wx:key="id" data-id="{{item.id}}" bindtap="tapDecor">
+                <view class="decor-icon">{{item.icon}}</view>
+                <text class="decor-name">{{item.name}}</text>
+                <text class="decor-desc">{{item.desc}}</text>
+                <text class="decor-price {{item.equipped ? 'equipped' : ''}}">{{item.equipped ? '使用中' : item.lockText}}</text>
+            </view>
+        </view>
+        <view class="shop-tip">装扮只改变外观，不影响账目数据。升级与储蓄达标可解锁更多装扮。</view>
+    </view>
+
+    <button class="ghost-btn back-btn" bindtap="goHome">回到首页</button>
+</view>

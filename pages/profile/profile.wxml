@@ -1,0 +1,26 @@
+<view class="page">
+    <view class="profile-card">
+        <view class="avatar">{{petEmoji}}</view>
+        <view class="profile-main">
+            <text class="family-name">{{familyName}}</text>
+            <text class="profile-desc">{{petName}} Lv.{{level}} · 连续记账 {{streakDays}} 天</text>
+        </view>
+    </view>
+
+    <view class="stat-strip">
+        <view class="strip-item"><text class="strip-value">{{recordCount}}</text><text class="strip-label">累计账目</text></view>
+        <view class="strip-item"><text class="strip-value">{{coin}}</text><text class="strip-label">当前金币</text></view>
+        <view class="strip-item"><text class="strip-value" bindtap="showDisclaimer">本地存储</text><text class="strip-label">隐私可控</text></view>
+    </view>
+
+    <view class="menu-card" wx:for="{{menuGroups}}" wx:for-item="group" wx:for-index="groupIndex" wx:key="key">
+        <view class="group-title">{{group.title}}</view>
+        <view class="menu-item" wx:for="{{group.items}}" wx:for-item="menuItem" wx:for-index="itemIndex" wx:key="key" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindtap="handleMenuTap">
+            <text class="menu-icon">{{menuItem.icon}}</text>
+            <text class="menu-text">{{menuItem.text}}</text>
+            <text class="menu-arrow">›</text>
+        </view>
+    </view>
+
+    <view class="footer-note">V1 版本 · 数据仅保存在本机 · 虚拟奖励不兑换真实货币</view>
+</view>
