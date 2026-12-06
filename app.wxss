@@ -107,3 +107,40 @@ button::after {
     margin-bottom: 16rpx;
     font-size: 64rpx;
 }
+
+/* 精致箭头：用 CSS 绘制细线 V 形，替代字符 ›/‹，避免字体渲染大小不一 */
+.chevron {
+    width: 16rpx;
+    height: 16rpx;
+    border-right: 3rpx solid #c4c9d0;
+    border-top: 3rpx solid #c4c9d0;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.chevron-left {
+    transform: rotate(-135deg);
+}
+
+.chevron-brand {
+    border-right-color: #22a06b;
+    border-top-color: #22a06b;
+}
+
+/* 文字链接 + 箭头（如「查看全部 ›」），箭头用 CSS chevron 保持风格统一 */
+.inline-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8rpx;
+    color: #22a06b;
+    font-size: 24rpx;
+}
+
+.inline-more .chevron {
+    width: 13rpx;
+    height: 13rpx;
+    border-right-width: 2rpx;
+    border-top-width: 2rpx;
+    border-right-color: #22a06b;
+    border-top-color: #22a06b;
+}

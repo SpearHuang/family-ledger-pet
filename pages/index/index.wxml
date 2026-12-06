@@ -69,7 +69,7 @@
             </view>
             <view class="pet-foot">
                 <text>{{pet.stageName}} · 连续记账 {{pet.streakDays}} 天 · 成长节点 {{pet.growthNodes}}</text>
-                <text class="pet-arrow">装扮 ›</text>
+                <view class="inline-more">装扮<view class="chevron"></view></view>
             </view>
         </view>
     </view>
@@ -106,7 +106,7 @@
     <view class="card recent-card">
         <view class="section-head">
             <text class="section-title">最近记录</text>
-            <text class="section-more" bindtap="goLedger">查看全部 ›</text>
+            <view class="inline-more" bindtap="goLedger">查看全部<view class="chevron"></view></view>
         </view>
         <view wx:if="{{recent.length === 0}}" class="empty-block">还没有账目，点上方按钮记第一笔吧</view>
         <view class="recent-item" wx:for="{{recent}}" wx:key="id" bindtap="goLedger">

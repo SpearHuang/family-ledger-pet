@@ -28,7 +28,7 @@
     <view class="card">
         <view class="section-head">
             <text class="section-title">成长进度</text>
-            <text class="section-more" bindtap="showGrowth">查看记录 ›</text>
+            <view class="inline-more" bindtap="showGrowth">查看记录<view class="chevron"></view></view>
         </view>
         <view class="level-row">
             <text class="level-text">Lv.{{pet.level}}</text>

@@ -1,8 +1,8 @@
 <view class="page">
     <view class="month-bar">
-        <view class="month-btn" bindtap="prevMonth">‹</view>
+        <view class="month-btn" bindtap="prevMonth"><view class="chevron chevron-left"></view></view>
         <text class="month-title">{{monthText}}月度报告</text>
-        <view class="month-btn" bindtap="nextMonth">›</view>
+        <view class="month-btn" bindtap="nextMonth"><view class="chevron"></view></view>
     </view>
 
     <view class="card">
@@ -48,7 +48,7 @@
     <view class="card">
         <view class="section-head">
             <text class="section-title">储蓄进度</text>
-            <text class="section-more" bindtap="goGoal">去存钱 ›</text>
+            <view class="inline-more" bindtap="goGoal">去存钱<view class="chevron"></view></view>
         </view>
         <view class="goal-line">
             <text class="goal-percent">{{goalText}}</text>

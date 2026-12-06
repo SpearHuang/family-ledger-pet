@@ -16,7 +16,7 @@
     <view class="card">
         <view class="section-head">
             <text class="section-title">存一笔</text>
-            <text class="section-more" bindtap="editGoal">修改目标 ›</text>
+            <view class="inline-more" bindtap="editGoal">修改目标<view class="chevron"></view></view>
         </view>
         <view class="amount-row">
             <text class="currency">¥</text>

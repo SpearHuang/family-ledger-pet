@@ -1,11 +1,11 @@
 <view class="page">
     <view class="month-bar">
-        <view class="month-btn" bindtap="prevMonth">‹</view>
+        <view class="month-btn" bindtap="prevMonth"><view class="chevron chevron-left"></view></view>
         <view class="month-center">
             <text class="month-title">{{monthText}}</text>
             <text class="month-sub">左右切换月份</text>
         </view>
-        <view class="month-btn" bindtap="nextMonth">›</view>
+        <view class="month-btn" bindtap="nextMonth"><view class="chevron"></view></view>
     </view>
 
     <view class="summary-card">

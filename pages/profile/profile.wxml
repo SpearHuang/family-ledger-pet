@@ -18,7 +18,7 @@
         <view class="menu-item" wx:for="{{group.items}}" wx:for-item="menuItem" wx:for-index="itemIndex" wx:key="key" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindtap="handleMenuTap">
             <text class="menu-icon">{{menuItem.icon}}</text>
             <text class="menu-text">{{menuItem.text}}</text>
-            <text class="menu-arrow">›</text>
+            <view class="chevron"></view>
         </view>
     </view>
 

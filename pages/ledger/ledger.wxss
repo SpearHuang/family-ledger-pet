@@ -18,6 +18,15 @@
     box-shadow: 0 6rpx 18rpx rgba(31, 35, 41, 0.06);
 }
 
+.month-btn .chevron {
+    width: 20rpx;
+    height: 20rpx;
+    border-right-width: 4rpx;
+    border-top-width: 4rpx;
+    border-right-color: #22a06b;
+    border-top-color: #22a06b;
+}
+
 .month-center {
     text-align: center;
 }

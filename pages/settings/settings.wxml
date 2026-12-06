@@ -62,7 +62,7 @@
 
         <view class="card">
             <view class="section-head"><text class="section-title">隐私与协议</text></view>
-            <view class="link-row" bindtap="goPrivacy"><text>隐私与使用说明</text><text>›</text></view>
+            <view class="link-row" bindtap="goPrivacy"><text>隐私与使用说明</text><view class="chevron"></view></view>
             <text class="backup-info">本小程序不读取微信支付账单、支付宝账单或银行卡流水；所有账目由你手动录入，仅你自己可见并自动同步到云端，不申请相册、通讯录、位置等权限。</text>
         </view>
 
