@@ -19,5 +19,6 @@
   "compileType": "miniprogram",
   "appid": "wx35b9c4c5213772b6",
   "projectname": "family-ledger-pet",
-  "miniprogramRoot": "./"
+  "miniprogramRoot": "./",
+  "cloudfunctionRoot": "cloudfunctions/"
 }

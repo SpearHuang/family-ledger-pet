@@ -85,6 +85,15 @@
         </button>
     </view>
 
+    <view class="family-entry" bindtap="goFamilyRecord">
+        <text class="family-entry-icon">👨‍👩‍👧‍👦</text>
+        <view class="family-entry-info">
+            <text class="family-entry-title">家庭账本</text>
+            <text class="family-entry-desc">邀请家人一起记账，全家收支合并查看</text>
+        </view>
+        <view class="chevron"></view>
+    </view>
+
     <view class="stat-grid">
         <view class="stat-card" bindtap="viewToday">
             <text class="stat-emoji">📅</text>

@@ -105,4 +105,8 @@ Page({
     goLedger() {
         wx.switchTab({ url: '/pages/ledger/ledger' });
     },
+
+    goFamilyRecord() {
+        wx.navigateTo({ url: '/pages/family-record/family-record' });
+    },
 });

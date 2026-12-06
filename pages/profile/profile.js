@@ -20,6 +20,14 @@ Page({
                 ],
             },
             {
+                key: 'family',
+                title: '家庭共享',
+                items: [
+                    { key: 'familyRecord', text: '家庭账本', icon: '📒', path: '/pages/family-record/family-record' },
+                    { key: 'familyManage', text: '家庭与成员', icon: '👨‍👩‍👧‍👦', path: '/pages/family/family' },
+                ],
+            },
+            {
                 key: 'ledger',
                 title: '账本设置',
                 items: [

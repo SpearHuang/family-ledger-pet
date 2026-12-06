@@ -10,7 +10,9 @@
     "pages/settings/settings",
     "pages/guide/guide",
     "pages/goal/goal",
-    "pages/privacy/privacy"
+    "pages/privacy/privacy",
+    "pages/family/family",
+    "pages/family-record/family-record"
   ],
   "window": {
     "navigationBarTitleText": "记账猫咪",

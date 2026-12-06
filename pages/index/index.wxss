@@ -417,6 +417,25 @@
     line-height: 1;
 }
 
+.family-entry {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin-top: 24rpx;
+    padding: 24rpx 28rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 10rpx 30rpx rgba(31, 35, 41, 0.05);
+}
+
+.family-entry-icon { font-size: 48rpx; margin-right: 20rpx; }
+
+.family-entry-info { display: flex; flex-direction: column; flex: 1; }
+
+.family-entry-title { color: #1f2329; font-size: 28rpx; font-weight: 600; }
+
+.family-entry-desc { margin-top: 6rpx; color: #8f959e; font-size: 22rpx; }
+
 .stat-grid {
     display: flex;
     margin-top: 24rpx;
