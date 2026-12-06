@@ -4,7 +4,7 @@ try {
 
 App({
     globalData: {
-        appName: '钱包小伙伴',
+        appName: '记账猫咪',
         loginCode: '',
     },
 

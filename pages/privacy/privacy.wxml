@@ -30,7 +30,7 @@
     </view>
 
     <view class="card" wx:else>
-        <view class="section-head"><text class="section-title">关于钱包小伙伴</text></view>
+        <view class="section-head"><text class="section-title">关于记账猫咪</text></view>
         <text class="text">版本：V1（本地存档版）</text>
         <text class="text">定位：把记账变成家庭养成小游戏。每一笔理性消费都能喂养记账宠物，预算守住、储蓄达标就能升级宠物形态与小屋。</text>
         <text class="text">已实现：手动记账、分类与渠道、账本筛选编辑、月度与分类预算、储蓄目标、宠物成长与小屋装扮、任务与成就、月度报告、JSON 备份恢复。</text>

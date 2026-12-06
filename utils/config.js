@@ -104,7 +104,7 @@ const TASK_DEFS = [
     { id: 'monthly_review', period: 'monthly', name: '完成分类复盘', desc: '查看一次月度报告', icon: '📊', reward: REWARDS.monthlyGoal },
 ];
 
-const APP_NAME = '钱包小伙伴';
+const APP_NAME = '记账猫咪';
 
 module.exports = {
     EXPENSE_CATEGORIES,
