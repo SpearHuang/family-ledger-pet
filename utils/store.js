@@ -3,6 +3,7 @@
 
 const CONFIG = require('./config');
 const D = require('./date');
+const cloudSync = require('./cloud-sync');
 
 const STORAGE_KEY = 'family-ledger-state-v1';
 const STATE_VERSION = 1;
@@ -155,6 +156,8 @@ function readState() {
 function writeState(state) {
     try {
         wx.setStorageSync(STORAGE_KEY, state);
+        // 云端不可用时 schedulePush 内部直接返回，不影响本地写入。
+        cloudSync.schedulePush(state);
         return null;
     } catch (error) {
         return { code: 'STORAGE_ERROR', message: '本地存储写入失败，请导出备份后清理空间' };

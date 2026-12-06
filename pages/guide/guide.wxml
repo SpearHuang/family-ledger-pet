@@ -11,10 +11,10 @@
     <text class="step-title">{{stepTitles[step]}}</text>
 
     <view class="guide-card" wx:if="{{step === 0}}">
-        <view class="intro-item"><text class="intro-icon">✏️</text><view><text class="intro-title">手动记一笔，几秒完成</text><text class="intro-desc">金额、分类、渠道点几下就记录，不上传任何账单。</text></view></view>
+        <view class="intro-item"><text class="intro-icon">✏️</text><view><text class="intro-title">手动记一笔，几秒完成</text><text class="intro-desc">金额、分类、渠道点几下就记录，数据仅你自己可见。</text></view></view>
         <view class="intro-item"><text class="intro-icon">🐱</text><view><text class="intro-title">记账喂养宠物</text><text class="intro-desc">每笔记录获得金币和经验，守住预算宠物更开心。</text></view></view>
         <view class="intro-item"><text class="intro-icon">🏠</text><view><text class="intro-title">装扮家庭小屋</text><text class="intro-desc">储蓄达标、任务完成解锁皮肤与家具，不花真实货币。</text></view></view>
-        <view class="privacy-note">本小程序无法读取微信支付或支付宝账单，所有数据由你手动录入并保存在本机。 <text class="link" bindtap="goPrivacy">查看隐私说明</text></view>
+        <view class="privacy-note">本小程序无法读取微信支付或支付宝账单，所有数据由你手动录入，仅你自己可见，并自动同步到云端。 <text class="link" bindtap="goPrivacy">查看隐私说明</text></view>
     </view>
 
     <view class="guide-card" wx:elif="{{step === 1}}">

@@ -186,8 +186,8 @@ Page({
 
     clearData() {
         wx.showModal({
-            title: '清空全部本地数据？',
-            content: '账目、预算、储蓄目标和宠物养成进度都会被删除，且无法恢复。建议先导出备份。',
+            title: '清空全部数据？',
+            content: '账目、预算、储蓄目标和宠物养成进度都会被删除，本地和云端将同步清空，且无法恢复。建议先导出备份。',
             confirmText: '确认清空',
             confirmColor: '#d4380d',
             success: (result) => {

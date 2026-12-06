@@ -55,7 +55,7 @@
     </view>
 
     <button class="primary-btn save-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="save">{{isEdit ? '保存修改' : '完成记账'}}</button>
-    <view class="save-tip">数据仅保存在本机，不上传任何账单信息</view>
+    <view class="save-tip">数据仅你自己可见，本地保存并自动同步到云端</view>
 </view>
 
 <view class="reward-mask" wx:if="{{showReward}}">

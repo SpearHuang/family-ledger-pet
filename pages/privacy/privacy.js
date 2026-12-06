@@ -22,7 +22,7 @@ Page({
     feedback() {
         wx.showModal({
             title: '意见反馈',
-            content: '这是 V1 本地版本，暂无服务器收集反馈。你可以把建议记在账本备注里，或联系小程序提供方。感谢你的理解与支持。',
+            content: '你可以把建议记在账本备注里，或联系小程序提供方。感谢你的理解与支持。',
             showCancel: false,
             confirmColor: '#22A06B',
         });
