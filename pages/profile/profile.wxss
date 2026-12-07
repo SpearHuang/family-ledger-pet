@@ -112,30 +112,6 @@
     font-size: 34rpx;
 }
 
-/* 原生 button 自带居中与内容宽度：width 会被覆盖，必须用 min-width 撑满，
-   并重新声明 flex，才能和普通 .menu-item 行完全对齐。 */
-.menu-share {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-width: 100%;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 22rpx 0;
-    border: 0;
-    border-radius: 0;
-    background: #ffffff;
-    line-height: normal;
-    font-size: 29rpx;
-    font-weight: 400;
-    text-align: left;
-    color: #1f2329;
-}
-
-.menu-share::after {
-    border: 0;
-}
-
 .footer-note {
     margin-top: 32rpx;
     color: #a5abb3;

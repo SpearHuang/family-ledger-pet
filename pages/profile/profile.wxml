@@ -22,14 +22,5 @@
         </view>
     </view>
 
-    <view class="menu-card">
-        <view class="group-title">推荐给朋友</view>
-        <button class="menu-item menu-share" open-type="share" hover-class="none">
-            <text class="menu-icon">📤</text>
-            <text class="menu-text">分享给好友</text>
-            <view class="chevron"></view>
-        </button>
-    </view>
-
     <view class="footer-note">V1 版本 · 数据本地保存并云端同步 · 虚拟奖励不兑换真实货币</view>
 </view>
