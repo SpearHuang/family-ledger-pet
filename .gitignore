@@ -13,3 +13,6 @@ Thumbs.db
 # 日志
 *.log
 npm-debug.log*
+
+# 微信开发者工具本地私有配置（各人环境不同，不应入库）
+project.private.config.json
