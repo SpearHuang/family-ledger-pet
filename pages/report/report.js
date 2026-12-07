@@ -20,6 +20,7 @@ Page({
         categoryList: [],
         overBudget: false,
         chartReady: false,
+        trendCaption: '',
     },
 
     onLoad() {
@@ -66,6 +67,9 @@ Page({
                 };
             }),
             overBudget: data.remaining < 0,
+            trendCaption: this.data.month === D.monthKey(new Date())
+                ? '按日统计当月支出，未记账的日子记为 0，只显示到今天'
+                : '按日统计当月支出，未记账的日子记为 0',
         }, function () {
             this.drawCharts(data);
         });

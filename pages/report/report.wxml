@@ -38,6 +38,7 @@
     <view class="card">
         <view class="section-head"><text class="section-title">每日开销趋势</text></view>
         <canvas type="2d" id="lineCanvas" class="chart-line"></canvas>
+        <text class="chart-caption">{{trendCaption}}</text>
     </view>
 
     <view class="card">

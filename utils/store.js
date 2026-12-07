@@ -236,6 +236,17 @@ function computeMonth(state, month) {
         }
     });
 
+    // 必须按 1..N 显式生成有序数组：对象键会把 '10'~'31' 当整数索引排在
+    // '01'~'09' 前面，直接用 Object.keys(dailyMap) 会让日期顺序错乱。
+    // 当前月只统计到今天，未来日期尚未发生，不画进趋势里。
+    const todayKey = D.dateKey(new Date());
+    const isCurrentMonth = month === D.monthKey(new Date());
+    const lastDay = isCurrentMonth ? Math.min(totalDays, Number(todayKey.slice(8, 10))) : totalDays;
+    const daily = [];
+    for (let day = 1; day <= lastDay; day += 1) {
+        daily.push(dailyMap[D.pad(day)]);
+    }
+
     const byCategory = Object.keys(categoryMap).map(function (id) {
         const category = findCategory(id, 'expense');
         const amount = round2(categoryMap[id]);
@@ -262,7 +273,7 @@ function computeMonth(state, month) {
         expense: round2(expense),
         balance: round2(income - expense),
         byCategory: byCategory,
-        daily: Object.keys(dailyMap).map(function (key) { return dailyMap[key]; }),
+        daily: daily,
         budget: budget,
         remaining: remaining,
         rate: rate,

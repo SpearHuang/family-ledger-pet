@@ -116,7 +116,17 @@ function drawLine(canvasInfo, daily) {
     const padBottom = 22;
     const chartWidth = width - padLeft - padRight;
     const chartHeight = height - padTop - padBottom;
-    const maxValue = Math.max.apply(null, list.map(function (item) { return item.expense; }).concat([1]));
+    const values = list.map(function (item) { return item.expense; });
+    const maxValue = Math.max.apply(null, values.concat([1]));
+    const hasExpense = values.some(function (value) { return value > 0; });
+
+    if (!hasExpense) {
+        ctx.fillStyle = '#b7bdc6';
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('该月暂无支出数据', width / 2, height / 2);
+        return;
+    }
 
     ctx.strokeStyle = '#edf0f2';
     ctx.lineWidth = 1;
@@ -164,12 +174,17 @@ function drawLine(canvasInfo, daily) {
     ctx.stroke();
 
     const labelStep = list.length > 15 ? 5 : (list.length > 8 ? 3 : 1);
-    ctx.fillStyle = '#a5abb3';
     ctx.textAlign = 'center';
+    let lastLabelX = -100;
     list.forEach(function (item, index) {
-        const labelIndex = Number(item.day);
-        if ((labelIndex - 1) % labelStep === 0 || index === list.length - 1) {
-            ctx.fillText(item.day, points[index].x, height - 6);
+        const dayNumber = Number(item.day);
+        const atStep = (dayNumber - 1) % labelStep === 0;
+        const isLast = index === list.length - 1;
+        // 每次重设颜色：上一个点画圆点时会把 fillStyle 改成绿色
+        if ((atStep || isLast) && points[index].x - lastLabelX >= 16) {
+            ctx.fillStyle = '#a5abb3';
+            ctx.fillText(String(dayNumber), points[index].x, height - 6);
+            lastLabelX = points[index].x;
         }
         if (item.expense > 0) {
             ctx.beginPath();
