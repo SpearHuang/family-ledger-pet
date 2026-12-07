@@ -95,7 +95,7 @@ const REWARDS = {
 const TASK_DEFS = [
     { id: 'daily_record', period: 'daily', name: '今日记一笔', desc: '记录今天的任意一笔收支', icon: '✏️', reward: { coin: 15, exp: 10 } },
     { id: 'daily_save', period: 'daily', name: '存一点钱', desc: '向储蓄目标存入任意金额', icon: '🐷', reward: { coin: 15, exp: 10 } },
-    { id: 'daily_view', period: 'daily', name: '看看今日开销', desc: '在首页查看一次今日开销明细', icon: '👀', reward: { coin: 10, exp: 5 } },
+    { id: 'daily_view', period: 'daily', name: '看看今日开销', desc: '查看一次今日开销明细', icon: '👀', reward: { coin: 10, exp: 5 } },
     { id: 'weekly_food', period: 'weekly', name: '餐饮不超周预算', desc: '本周餐饮支出不超过周餐饮预算', icon: '🍜', reward: REWARDS.weeklyTask },
     { id: 'weekly_shopping', period: 'weekly', name: '购物克制打卡', desc: '本周购物支出不超过分类周预算', icon: '🛍️', reward: REWARDS.weeklyTask },
     { id: 'weekly_streak', period: 'weekly', name: '连续记账三天', desc: '连续记账天数达到 3 天', icon: '📅', reward: REWARDS.weeklyTask },

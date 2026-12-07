@@ -41,6 +41,7 @@ Page({
                     progressText: task.progressText,
                     statusText: task.claimed ? '已领取' : (task.done ? '可领取' : '进行中'),
                     statusClass: task.claimed ? 'done' : (task.done ? 'ready' : 'pending'),
+                    showGo: !task.claimed && !task.done,
                 };
             }),
             achievements: achievements,
@@ -64,6 +65,24 @@ Page({
         }
         wx.showToast({ title: '已领取 ' + granted.length + ' 份奖励', icon: 'success' });
         this.refresh();
+    },
+
+    goDoTask(event) {
+        const id = event.currentTarget.dataset.id;
+        if (id === 'daily_view') {
+            // 直接标记完成并进入账本「今日明细」（tabBar 页用 switchTab + 全局标记）。
+            store.markTaskDone('daily_view');
+            getApp().globalData.ledgerTodayMode = true;
+            wx.switchTab({ url: '/pages/ledger/ledger' });
+        } else if (id === 'daily_record') {
+            wx.navigateTo({ url: '/pages/add-record/add-record?type=expense' });
+        } else if (id === 'daily_save') {
+            wx.navigateTo({ url: '/pages/goal/goal' });
+        } else if (id === 'monthly_review') {
+            wx.switchTab({ url: '/pages/report/report' });
+        } else {
+            wx.showToast({ title: '达成条件后自动完成', icon: 'none' });
+        }
     },
 
     goAdd() {

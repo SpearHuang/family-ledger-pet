@@ -8,6 +8,7 @@ App({
     globalData: {
         appName: '记账猫咪',
         loginCode: '',
+        ledgerTodayMode: false,
     },
 
     onLaunch() {

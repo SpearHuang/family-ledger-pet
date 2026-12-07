@@ -39,6 +39,12 @@ Page({
     },
 
     onShow() {
+        const app = getApp();
+        if (app.globalData.ledgerTodayMode) {
+            app.globalData.ledgerTodayMode = false;
+            this.setData({ todayMode: true }, this.load);
+            return;
+        }
         if (this.data.month) {
             this.load();
         }

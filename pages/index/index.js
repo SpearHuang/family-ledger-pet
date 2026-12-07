@@ -99,7 +99,10 @@ Page({
 
     viewToday() {
         store.markTaskDone('daily_view');
-        wx.navigateTo({ url: '/pages/ledger/ledger?today=1' });
+        // 账本页是 tabBar 页，只能用 switchTab；switchTab 不支持 query，
+        // 因此用全局标记传递「今日模式」，由账本页 onShow 消费。
+        getApp().globalData.ledgerTodayMode = true;
+        wx.switchTab({ url: '/pages/ledger/ledger' });
     },
 
     goLedger() {

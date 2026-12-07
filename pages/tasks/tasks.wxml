@@ -31,7 +31,8 @@
                     <text class="task-progress" wx:if="{{item.progressText}}">{{item.progressText}}</text>
                     <text class="task-reward">{{item.rewardText}}</text>
                 </view>
-                <text class="task-status {{item.statusClass}}">{{item.statusText}}</text>
+                <view wx:if="{{item.showGo}}" class="task-go" data-id="{{item.id}}" bindtap="goDoTask">去完成<view class="chevron chevron-brand"></view></view>
+                <text wx:else class="task-status {{item.statusClass}}">{{item.statusText}}</text>
             </view>
         </view>
         <button class="ghost-btn task-add" bindtap="goAdd">去记一笔</button>
