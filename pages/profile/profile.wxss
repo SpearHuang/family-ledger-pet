@@ -112,9 +112,13 @@
     font-size: 34rpx;
 }
 
-/* open-type="share" 的按钮需要重置 button 默认样式，跟普通菜单行保持一致 */
+/* 原生 button 自带居中与内容宽度：width 会被覆盖，必须用 min-width 撑满，
+   并重新声明 flex，才能和普通 .menu-item 行完全对齐。 */
 .menu-share {
+    display: flex;
+    align-items: center;
     width: 100%;
+    min-width: 100%;
     box-sizing: border-box;
     margin: 0;
     padding: 22rpx 0;
