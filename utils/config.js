@@ -24,11 +24,13 @@ const INCOME_CATEGORIES = [
     { id: 'other_income', name: '其他收入', icon: '•', color: '#90A4AE' },
 ];
 
+// 有 brand 的渠道渲染为品牌色徽章图标；其余保持 emoji。
+// 不用官方 logo 图片：零资源开销、不增加主包体积，也规避商标使用风险。
 const CHANNELS = [
     { id: 'wechat', name: '微信', icon: '💬' },
-    { id: 'alipay', name: '支付宝', icon: '支' },
-    { id: 'unionpay', name: '云闪付', icon: '云' },
-    { id: 'douyin', name: '抖音支付', icon: '抖' },
+    { id: 'alipay', name: '支付宝', icon: '支', brand: '#1677FF', brandIcon: '支' },
+    { id: 'unionpay', name: '云闪付', icon: '云', brand: '#E1251B', brandIcon: '云' },
+    { id: 'douyin', name: '抖音支付', icon: '♪', brand: '#161823', brandIcon: '♪' },
     { id: 'cash', name: '现金', icon: '💵' },
     { id: 'bank', name: '银行卡', icon: '💳' },
     { id: 'other', name: '其他', icon: '•' },

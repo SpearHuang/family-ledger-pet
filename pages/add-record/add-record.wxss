@@ -138,6 +138,22 @@
     font-size: 26rpx;
 }
 
+/* 品牌渠道徽章：与 emoji 图标尺寸对齐，选中态保留品牌色以便识别 */
+.channel-brand {
+    display: inline-flex;
+    width: 30rpx;
+    height: 30rpx;
+    margin-right: 8rpx;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8rpx;
+    color: #ffffff;
+    font-size: 20rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .form-card {
     padding-top: 8rpx;
 }

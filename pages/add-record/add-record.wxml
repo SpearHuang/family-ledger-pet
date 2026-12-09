@@ -30,7 +30,8 @@
         <view class="section-head"><text class="section-title">支付渠道</text></view>
         <view class="channel-list">
             <view class="channel-item {{channel === item.id ? 'selected' : ''}}" wx:for="{{channels}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseChannel">
-                <text class="channel-icon">{{item.icon}}</text>
+                <view wx:if="{{item.brand}}" class="channel-brand" style="background:{{item.brand}};">{{item.brandIcon}}</view>
+                <text wx:else class="channel-icon">{{item.icon}}</text>
                 <text>{{item.name}}</text>
             </view>
         </view>
