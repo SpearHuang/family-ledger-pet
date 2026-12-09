@@ -276,18 +276,32 @@
     right: 36rpx;
     bottom: 56rpx;
     box-sizing: border-box;
-    display: flex;
     width: 100rpx;
     height: 100rpx;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
     border-radius: 50%;
     background: #22a06b;
-    color: #ffffff;
-    font-size: 56rpx;
-    line-height: 1;
     box-shadow: 0 16rpx 28rpx rgba(34, 160, 107, 0.32);
+}
+
+/* 文本「+」的字形重心不在行盒正中，flex 只能居中最行盒，视觉仍会偏。
+   改用两条线几何画十字，圆心对齐，跨机型字体一致。 */
+.add-bar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 2rpx;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+}
+
+.add-bar-h {
+    width: 40rpx;
+    height: 6rpx;
+}
+
+.add-bar-v {
+    width: 6rpx;
+    height: 40rpx;
 }
 
 .floating-add-hover {

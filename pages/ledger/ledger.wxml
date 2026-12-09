@@ -77,5 +77,8 @@
         </view>
     </view>
 
-    <view class="floating-add" hover-class="floating-add-hover" bindtap="openCreate">+</view>
+    <view class="floating-add" hover-class="floating-add-hover" bindtap="openCreate" aria-label="记一笔">
+        <view class="add-bar add-bar-h"></view>
+        <view class="add-bar add-bar-v"></view>
+    </view>
 </view>
