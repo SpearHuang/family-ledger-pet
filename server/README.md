@@ -1,0 +1,163 @@
+# 记账猫咪 · 自建后端部署指南
+
+把小程序从微信云开发迁移到自有服务器。Node.js 零依赖，JSON 文件持久化。
+
+## 一、云开发 → 自建服务对照
+
+| 原云开发 | 自建服务 |
+|---|---|
+| `cloud.getWXContext().OPENID` | `wx.login` code → `code2Session` → openid → Bearer token |
+| `wx.cloud.database()` 集合 `user_states` | `GET/PUT /api/state`，按 openid 隔离 |
+| `wx.cloud.callFunction({name:'family'})` | `POST /api/family`，action 路由，返回结构完全一致 |
+| `cloud.openapi.wxacode.getUnlimited` | `https://api.weixin.qq.com/wxa/getwxacodeunlimit` |
+| `cloud.uploadFile` 云存储 | 落盘 `data/qrcode/`，由 `/api/qrcode/trial.png` 提供 |
+
+**关键前提**：同一 AppID 下，云开发的 `OPENID` 与 `code2Session` 的 `openid` 是同一个值，所以云端数据可以直接平移，老用户无需重新登录、账本不丢。
+
+## 二、目录结构
+
+```
+server/
+├── server.js          # HTTP 入口、路由、鉴权
+├── config.js          # 读取 .env
+├── migrate.js         # 云数据导入
+├── lib/
+│   ├── store.js       # JSON 持久化（串行写 + 原子替换）
+│   ├── wx.js          # code2Session / access_token / 小程序码
+│   └── family.js      # 家庭共享全部 action（从云函数迁移）
+├── data/db.json       # 运行时数据（自动生成，已忽略）
+├── migration/         # 放云开发导出的 JSON（已忽略）
+└── .env               # 密钥（自己创建，已忽略）
+```
+
+## 三、本地启动
+
+```bash
+cd server
+cp .env.example .env     # 填 WX_APPSECRET
+node server.js
+curl http://localhost:3000/api/health
+```
+
+没有 AppSecret 时可用联调模式（**生产环境严禁开启**）：
+
+```bash
+WX_DEV_MODE=1 node server.js
+```
+
+此时 `code` 用 `dev:任意ID` 即可换到固定 openid `dev_任意ID`，方便在开发者工具里跑通全链路。
+
+开发者工具里需要勾选「不校验合法域名、web-view、TLS 版本以及 HTTPS 证书」，或用 `project.config.json` 的 `setting.urlCheck: false`，才能请求 `http://localhost:3000`。
+
+## 四、部署到服务器
+
+### 1. 环境与常驻
+
+```bash
+node -v                  # 需要 >= 18
+cd /opt/family-ledger/server
+cp .env.example .env     # 填 AppSecret，注释掉 WX_DEV_MODE，设 NODE_ENV=production
+npm i -g pm2
+pm2 start server.js --name family-ledger-api
+pm2 save && pm2 startup
+```
+
+`.env` 建议 `HOST=127.0.0.1`（只让本机 Nginx 访问）、`PORT=3000`。
+
+### 2. HTTPS / Nginx 反代（推荐）
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name api.yourdomain.com;      # 已备案域名
+
+    ssl_certificate     /etc/letsencrypt/live/api.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.yourdomain.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    client_max_body_size 2m;             # 账本 state 可能较大
+
+    location /api/ {
+        proxy_pass         http://127.0.0.1:3000;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_http_version 1.1;
+    }
+}
+server {
+    listen 80;
+    server_name api.yourdomain.com;
+    return 301 https://$host$request_uri;
+}
+```
+
+### 3. 小程序后台配置 request 合法域名
+
+微信公众平台 → 开发管理 → 开发设置 → 服务器域名 → **request 合法域名** 添加：
+
+```
+https://api.yourdomain.com
+```
+
+要求：已 ICP 备案、有效 HTTPS 证书（TLS 1.2+）、不能用 IP、不能是 localhost。配置后重新编译/发布小程序才生效。
+
+### 4. 小程序端填地址
+
+编辑 `utils/api-config.js`：
+
+```js
+const API_BASE_URL = 'https://api.yourdomain.com';
+```
+
+留空则自动降级为纯本地记账（不请求任何服务器）。
+
+## 五、迁移云开发存量数据
+
+1. 微信开发者工具 → 云开发 → 数据库，分别导出 3 个集合为 JSON：
+   `user_states`、`families`、`family_records`
+2. 放到 `server/migration/` 下，文件名与集合名一致（`user_states.json` 等），支持 JSON 数组或每行一个 JSON
+3. 执行：
+
+```bash
+node migrate.js --dry-run     # 先看条数
+node migrate.js               # 真正导入（幂等，可重复跑）
+```
+
+**顺序建议**：先导入 → 本地起服务核对 `data/db.json` → 再在小程序端切换 `API_BASE_URL` → 灰度观察 → 最后在云开发控制台停用环境。保留云函数目录作为回滚参考，不要急着删。
+
+## 六、API 契约
+
+所有响应均为 JSON，除健康检查外都要求 `Authorization: Bearer <token>`。
+
+| 端点 | 方法 | 入参 | 返回 |
+|---|---|---|---|
+| `/api/health` | GET | — | `{success, appidConfigured, devMode}` |
+| `/api/auth/login` | POST | `{code}` | `{success, token, expiresIn}` |
+| `/api/state` | GET | — | `{success, state, updatedAt}` |
+| `/api/state` | PUT | `{state, updatedAt}` | `{success, updatedAt}` |
+| `/api/family` | POST | `{action, ...}` | 与云函数一致：`{success, data}` / `{success:false, error}` |
+
+`/api/family` 支持的 action（与云函数完全相同）：
+`createFamily`、`joinFamily`、`getMyFamily`、`leaveFamily`、`updateMyName`、`addRecord`、`deleteRecord`、`getRecords`、`getTrialQrcode`。
+
+## 七、上线检查清单
+
+- [ ] `WX_APPSECRET` 只在服务器 `.env`，未进 git、未写进小程序代码
+- [ ] `WX_DEV_MODE` 已关闭，`NODE_ENV=production`
+- [ ] 域名已备案、证书有效、TLS 1.2+
+- [ ] mp 后台 request 合法域名已配置
+- [ ] `utils/api-config.js` 填的是 https 域名
+- [ ] 云数据已导入并核对 `data/db.json`
+- [ ] `data/db.json` 有定期备份（`cp` 或 cron）
+- [ ] 开发者工具「不校验合法域名」已关掉，真机预览验证过
+
+## 八、回滚与降级
+
+- **服务挂了**：小程序端 `utils/api.js` 请求失败不抛异常，`cloud-sync` 静默降级为纯本地记账，家庭共享会给出明确错误提示，不会出现白屏或崩溃。
+- **要回退云开发**：把 `utils/api-config.js` 的 `API_BASE_URL` 置空即为纯本地；彻底回退云函数需还原 `utils/cloud-sync.js` / `utils/family-cloud.js` 与 `project.config.json` 的 `cloudfunctionRoot`（git 历史里有）。
+
+## 九、合规提醒
+
+- 自建服务器承载了用户生成内容（家庭名称、成员昵称、账目备注），建议接入微信 `msgSecCheck` 做内容安全检测。
+- 之前的审核拒绝原因是「个人主体 + 社交-笔记类目」（UGC 记录与分享），**换服务器不会消除该问题**，家庭共享与全局转发仍在，类目整改需单独处理。
+- 按《个人信息保护法》，建议在隐私说明里写明数据存储位置由云开发变更为自有服务器。

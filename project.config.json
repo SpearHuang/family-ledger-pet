@@ -14,11 +14,10 @@
     "es6": true,
     "minified": true,
     "postcss": true,
-    "urlCheck": true
+    "urlCheck": false
   },
   "compileType": "miniprogram",
   "appid": "wx35b9c4c5213772b6",
   "projectname": "family-ledger-pet",
-  "miniprogramRoot": "./",
-  "cloudfunctionRoot": "cloudfunctions/"
+  "miniprogramRoot": "./"
 }

@@ -16,3 +16,9 @@ npm-debug.log*
 
 # 微信开发者工具本地私有配置（各人环境不同，不应入库）
 project.private.config.json
+
+# 自建服务：密钥、运行时数据与迁移导出文件（含用户账本，绝不入库）
+server/.env
+server/data/
+server/migration/*.json
+server/migration/*.csv

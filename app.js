@@ -71,7 +71,7 @@ App({
     onLaunch() {
         enableShareMenu();
 
-        // V1 只做静默登录，不获取头像昵称，不上传任何账单数据。
+        // 只做静默登录，不获取头像昵称；账本同步由 cloud-sync 走自建 HTTPS 服务。
         try {
             wx.login({
                 success: (res) => {
@@ -83,7 +83,7 @@ App({
             // 模拟器或体验环境下 login 不可用时，不影响本地记账功能。
         }
 
-        // 云同步：初始化失败（未开通环境）时静默降级为纯本地。
+        // 云端同步（自建服务）：未配置地址或初始化失败时静默降级为纯本地。
         const ready = cloudSync.init();
         if (ready) {
             cloudSync.pullAndApply().then((result) => {

@@ -1,28 +1,11 @@
-// 家庭共享服务：封装 family 云函数调用，带失败降级（云不可用时返回明确错误）。
+// 家庭共享服务：封装自建服务 /api/family 调用，带失败降级。
+// 已从 wx.cloud.callFunction 迁移到 utils/api.js，action 名、入参与返回结构
+// （{success,data} / {success:false,error}）保持不变，页面零改动。
+
+const api = require('./api');
 
 function call(action, extra) {
-    return new Promise(function (resolve) {
-        if (!wx.cloud) {
-            resolve({ success: false, error: '当前环境不支持云开发' });
-            return;
-        }
-        const data = Object.assign({ action: action }, extra || {});
-        wx.cloud.callFunction({
-            name: 'family',
-            data: data,
-            success: function (res) {
-                const result = res && res.result;
-                if (result && typeof result === 'object') {
-                    resolve(result);
-                } else {
-                    resolve({ success: false, error: '云函数返回异常' });
-                }
-            },
-            fail: function (err) {
-                resolve({ success: false, error: (err && err.errMsg) || '云服务暂时不可用' });
-            },
-        });
-    });
+    return api.family(action, extra);
 }
 
 function createFamily(name) {
