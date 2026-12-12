@@ -23,7 +23,7 @@ cd /opt/family-ledger
 WX_APPSECRET=你的AppSecret bash deploy/install.sh
 ```
 
-脚本自动完成 6 步：Node 版本检查 → 生成 `.env`（权限 600、强制 `NODE_ENV=production`、关闭联调后门）→ 注册并启动 systemd 服务 `family-ledger-api` → 健康检查 → 生成 Nginx 反代片段并**备份 + `nginx -t` 校验后**插入 www 的 server 块（失败自动回滚）→ reload + 域名验证。
+脚本自动完成 6 步：Node 版本检查 → 生成 `.env`（权限 600、强制 `NODE_ENV=production`、关闭联调后门）→ 注册并启动 systemd 服务 `family-ledger-api` → 健康检查 → 生成 Nginx 反代片段并**备份 + `nginx -t` 校验后**插入 www 的 server 块（失败自动回滚）→ reload + 域名验证。末尾还会幂等地安装 `db.json` 每日自动备份（见下方章节）。
 
 可选参数：
 
@@ -61,6 +61,40 @@ curl -s -o /dev/null -w "admin=%{http_code}\n" http://127.0.0.1:3000/admin
 ```
 
 访问 `https://www.spearhuang.cn/ledger-api/admin` 输入密钥登录。密钥**不要写进仓库或本文档**，只保存在服务器 `.env`（权限 600）与本地密码管理器。未配置密钥时入口返回 503，不会暴露任何数据。接口清单见 [`server/README.md`](../server/README.md) 第七节。
+
+## 每日自动备份（db.json）
+
+账本权威数据只有 `server/data/db.json` 一份文件，务必每日备份。在服务器上执行一次即可启用（需 root）：
+
+```bash
+cd /opt/family-ledger && git pull
+bash deploy/install-backup.sh
+```
+
+脚本会创建备份目录、写入 `/etc/cron.d/family-ledger-backup`、确认 cron 守护进程运行，并**立即跑一次备份**验证。重复执行幂等，不会产生重复定时任务。
+
+| 项 | 值 |
+|---|---|
+| 执行时刻 | 每天 03:17（避开整点与记账高峰，可用 `CRON_HOUR` / `CRON_MIN` 调整） |
+| 备份目录 | `/var/backups/family-ledger`（权限 700，**仓库外**，不会进 git） |
+| 文件命名 | `db-YYYYMMDD-HHMMSS.json.gz`，权限 600 |
+| 保留策略 | 7 天（`KEEP_DAYS`，按文件修改时间轮转） |
+| 任务文件 | `/etc/cron.d/family-ledger-backup` |
+| 运行日志 | `/var/log/family-ledger-backup.log` |
+
+脚本 `deploy/backup-db.sh` 三个用法：
+
+```bash
+bash deploy/backup-db.sh list                 # 查看已有备份与占用
+bash deploy/backup-db.sh backup               # 立即再备份一次
+bash deploy/backup-db.sh restore db-20261212-214128.json.gz   # 从某份备份恢复
+```
+
+安全设计：备份前先校验源文件是合法 JSON，失败立即退出且**不删除任何旧备份**；gzip 产物落盘前会再解压校验一次，用 `mv` 原子替换；服务端写盘本身是 `rename` 原子替换，所以 `cp` 读到的必定是完整快照。
+
+**恢复必须走脚本，不要自己 `cp`**：运行中的服务在内存里缓存了 `db`，直接覆盖文件会被进程下一次写操作覆盖回去。脚本会自动先停 `family-ledger-api`、把当前数据另存为 `db.json.before-restore.*`、再覆盖并重启服务。恢复前可在后台 `用户/账目统计` 页面核对恢复后的数据。
+
+`deploy/install.sh` 已在末尾幂等集成备份安装，因此全新部署也会自动带上每日备份。
 
 ## 首次接入前置条件
 
@@ -118,7 +152,8 @@ curl -sk https://www.spearhuang.cn/ledger-api/api/health   # 自建后端
 curl -sk https://www.spearhuang.cn/api/health               # 官网机器人，应保持原样
 ```
 
-- 数据文件：`/opt/family-ledger/server/data/db.json`（JSON 持久化，建议定时备份）
+- 数据文件：`/opt/family-ledger/server/data/db.json`（JSON 持久化）
+- 每日备份：`bash deploy/backup-db.sh list` / `tail -30 /var/log/family-ledger-backup.log`（安装见上方「每日自动备份」章节）
 - Nginx 片段：`/etc/nginx/snippets/family-ledger-api.conf`
 - 原配置备份：`*.bak.family-ledger`
 - `.env` 含 AppSecret，已加入 `.gitignore`，切勿外泄

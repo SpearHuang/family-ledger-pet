@@ -180,7 +180,7 @@ systemctl restart family-ledger-api
 - [ ] mp 后台 request 合法域名已配置
 - [ ] `utils/api-config.js` 填的是 https 域名
 - [ ] 云数据已导入并核对 `data/db.json`
-- [ ] `data/db.json` 有定期备份（`cp` 或 cron）
+- [ ] `data/db.json` 每日自动备份已启用（`bash deploy/install-backup.sh`；备份目录 `/var/backups/family-ledger`、保留 7 天，见 [`deploy/README.md`](../deploy/README.md)）
 - [ ] 后台 `ADMIN_TOKEN` 只在服务器 `.env`，未进 git；后台入口已登录验证
 - [ ] 开发者工具「不校验合法域名」已关掉，真机预览验证过
 

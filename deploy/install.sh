@@ -149,6 +149,13 @@ else
     echo "    ！域名校验返回 $RESULT（可能是 DNS/证书/防火墙，或 Nginx 片段未挂载）"
 fi
 
+log "附加：安装 db.json 每日自动备份"
+if [ -f "$APP_DIR/deploy/install-backup.sh" ]; then
+    bash "$APP_DIR/deploy/install-backup.sh" || echo "    ！备份任务安装失败，可稍后单独执行 bash deploy/install-backup.sh" >&2
+else
+    echo "    跳过（deploy/install-backup.sh 不存在）"
+fi
+
 cat <<EOF
 
 部署完成。接下来 3 步：
@@ -164,5 +171,7 @@ cat <<EOF
 常用运维：
   systemctl status|restart|stop $SERVICE_NAME
   journalctl -u $SERVICE_NAME -f
-  数据文件：$SERVER_DIR/data/db.json（建议定时备份）
+  数据文件：$SERVER_DIR/data/db.json
+  每日备份：bash deploy/backup-db.sh list | 日志 /var/log/family-ledger-backup.log
+  手动恢复：bash deploy/backup-db.sh restore <备份文件名>
 EOF
