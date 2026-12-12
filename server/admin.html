@@ -99,6 +99,10 @@ tbody tr:hover{background:var(--green-soft);cursor:pointer}
       if(r.status===401){ showLogin(); throw new Error('未登录'); }
       if(r.status===503){ $('err').textContent='服务端未配置 ADMIN_TOKEN，后台未启用'; showLogin(); throw new Error('未启用'); }
       return r.json();
+    }).then(function(j){
+      // 接口统一返回 { success, data } 包装，页面渲染需要的是 data 本身。
+      if(!j || j.success===false) throw new Error((j && j.error) || '请求失败');
+      return j.data;
     });
   }
   function showLogin(){ $('login').style.display='block'; $('app').style.display='none'; }
