@@ -35,6 +35,41 @@ SKIP_NGINX=1                   # 只起后端，Nginx 自己配
 
 幂等：重复执行不会重复插入 include；已有 `.env` 时不覆盖。
 
+## 首次接入前置条件
+
+### 1. 把部署公钥加到服务器（否则 SSH 登录会被拒）
+
+当前部署用本机密钥 `~/.ssh/id_ed25519`，公钥为：
+
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOuogFmZ5FkFDZDxzYo6tFQeyUz5a35BxnQ/wWIKzoJ+ workbuddy-server
+```
+
+指纹：`SHA256:CGs3mIWthr69GItP1KDP/quWyUW0OeMW1Hq52ysXqsw`
+
+在服务器上（阿里云 ECS 可用「远程连接 VNC」或「云助手/发送命令」，无需 SSH）执行一次，**用你希望 AI 登录的那个用户**（通常是 root）：
+
+```bash
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOuogFmZ5FkFDZDxzYo6tFQeyUz5a35BxnQ/wWIKzoJ+ workbuddy-server' >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+```
+
+或走阿里云控制台：ECS → 实例 → 密钥对 → 绑定密钥对（需重启实例生效）。
+
+> 安全组还需放行 TCP 22（当前已放行）。授权完成后告诉我登录用户名，我会先测连通再部署。
+
+### 2. 获取微信 AppSecret
+
+AppSecret 是 AppID `wx35b9c4c5213772b6` 配套的**开发者密码**，服务端用它调用微信 `code2Session`，把 `wx.login` 返回的 code 换成 openid 以识别用户。它不是小程序前端能用的东西，**只能放服务器 `.env`**。
+
+获取路径：微信公众平台 `mp.weixin.qq.com` → **开发管理 → 开发设置 → 开发者密码(AppSecret)** → 管理员微信扫码 → 「生成 / 重置」→ **立刻复制保存**（只显示一次，关闭后需重置才能再看）。
+
+注意：
+- 必须确认是**小程序** `wx35b9c4c5213772b6` 的 AppSecret，不要拿公众号/开放平台的。
+- 「重置」会使旧值立即失效，如果公司其他系统（含云开发、第三方平台）在用同一个，先确认影响。
+- 拿到后可直接给我（我写进 `.env`，权限 600 且不进 git），也可自己在服务器上执行 `WX_APPSECRET=xxx bash deploy/install.sh`。
+
 ## 部署后还要做的 3 件事
 
 1. **mp 后台**：微信公众平台 → 开发管理 → 开发设置 → 服务器域名 → request 合法域名，添加 `https://www.spearhuang.cn`。必须已备案、有效证书、TLS 1.2+，不能用 IP。
