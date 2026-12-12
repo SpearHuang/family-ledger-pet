@@ -18,6 +18,11 @@ function isReady() {
     return api.isReady();
 }
 
+// 启动同步失败原因（用于真机上给出明确提示，避免静默降级让人误以为数据丢了）
+function getLastError() {
+    return api.getLastError();
+}
+
 function readLocal() {
     try {
         return wx.getStorageSync(STORAGE_KEY) || null;
@@ -114,6 +119,7 @@ function pullAndApply() {
 module.exports = {
     init: init,
     isReady: isReady,
+    getLastError: getLastError,
     schedulePush: schedulePush,
     pullAndApply: pullAndApply,
     pushNow: pushNow,

@@ -44,6 +44,22 @@ Page({
     },
 
     onShow() {
+        // 等启动同步完成后再判断是否新手，否则真机首次打开会因本地为空误进引导页。
+        const app = getApp();
+        const gate = app && app.globalData && app.globalData.syncReady;
+        if (gate && !app.globalData.syncSettled) {
+            gate.then(() => {
+                const pages = getCurrentPages();
+                if (pages.length && pages[pages.length - 1] === this) {
+                    this.enterHome();
+                }
+            });
+            return;
+        }
+        this.enterHome();
+    },
+
+    enterHome() {
         if (!store.getState().onboarded) {
             wx.redirectTo({ url: '/pages/guide/guide' });
             return;

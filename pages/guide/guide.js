@@ -25,6 +25,28 @@ Page({
                 return { id: pet.id, name: pet.name, species: pet.species, emoji: pet.stages[0], desc: pet.desc };
             }),
         });
+        // 启动同步可能比首屏慢：等它落地后再确认真的是新用户，避免误把云端账本覆盖掉。
+        const app = getApp();
+        const gate = app && app.globalData && app.globalData.syncReady;
+        const check = () => {
+            if (store.getState().onboarded) {
+                wx.switchTab({ url: '/pages/index/index' });
+                return;
+            }
+            const err = app && app.globalData && app.globalData.syncError;
+            if (err) {
+                wx.showModal({
+                    title: '云端同步失败',
+                    content: err + '\n当前为纯本地模式，云端账本暂未恢复。',
+                    showCancel: false,
+                });
+            }
+        };
+        if (gate && !app.globalData.syncSettled) {
+            gate.then(check);
+        } else {
+            check();
+        }
     },
 
     onFamilyInput(event) { this.setData({ familyName: event.detail.value }); },
@@ -66,6 +88,25 @@ Page({
     },
 
     finish() {
+        // 同步未结束前不允许完成引导：finishOnboarding 会把本地状态推上云端，
+        // 若此时云端账本还没拉回来，就会用空账本覆盖掉历史数据。
+        const app = getApp();
+        const gate = app && app.globalData && app.globalData.syncReady;
+        if (gate && !app.globalData.syncSettled) {
+            wx.showToast({ title: '正在恢复云端账本，请稍候', icon: 'none' });
+            gate.then(() => {
+                if (store.getState().onboarded) {
+                    wx.switchTab({ url: '/pages/index/index' });
+                } else {
+                    this.doFinish();
+                }
+            });
+            return;
+        }
+        this.doFinish();
+    },
+
+    doFinish() {
         const categoryBudgets = {};
         const food = Number(this.data.foodBudget);
         const shopping = Number(this.data.shoppingBudget);

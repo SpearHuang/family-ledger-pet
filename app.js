@@ -66,6 +66,12 @@ App({
         appName: '记账猫咪',
         loginCode: '',
         ledgerTodayMode: false,
+        // 启动同步门闩：页面必须等它完成后再决定是否进入新手引导。
+        // 真机首次打开时本地 storage 是空的，若不同步等待会被误判成新用户。
+        syncReady: null,
+        syncSettled: false,
+        syncResult: null,
+        syncError: '',
     },
 
     onLaunch() {
@@ -85,20 +91,33 @@ App({
 
         // 云端同步（自建服务）：未配置地址或初始化失败时静默降级为纯本地。
         const ready = cloudSync.init();
-        if (ready) {
-            cloudSync.pullAndApply().then((result) => {
-                if (result && result.applied) {
-                    // 云端数据覆盖了本地，通知已打开的页面重新读取。
-                    try {
-                        const pages = getCurrentPages();
-                        pages.forEach((page) => {
-                            if (page && typeof page.refresh === 'function') {
-                                page.refresh();
-                            }
-                        });
-                    } catch (error) {}
-                }
-            });
+        if (!ready) {
+            this.globalData.syncSettled = true;
+            this.globalData.syncReady = Promise.resolve({ applied: false, ready: false });
+            return;
         }
+        this.globalData.syncReady = cloudSync.pullAndApply().then((result) => {
+            this.globalData.syncSettled = true;
+            this.globalData.syncResult = result || { applied: false };
+            this.globalData.syncError = cloudSync.getLastError();
+            if (result && result.applied) {
+                try {
+                    const pages = getCurrentPages();
+                    // 云端数据覆盖了本地，通知已打开的页面重新读取。
+                    pages.forEach((page) => {
+                        if (page && typeof page.refresh === 'function') {
+                            page.refresh();
+                        }
+                    });
+                    const current = pages[pages.length - 1];
+                    const state = wx.getStorageSync('family-ledger-state-v1');
+                    // 云端恢复了已有账本，若首页抢先把用户送进了新手引导，直接拉回首页。
+                    if (current && current.route === 'pages/guide/guide' && state && state.onboarded) {
+                        wx.switchTab({ url: '/pages/index/index' });
+                    }
+                } catch (error) {}
+            }
+            return result;
+        });
     },
 });

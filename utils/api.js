@@ -9,6 +9,15 @@ const TOKEN_KEY = 'family-ledger-api-token';
 let ready = false;
 let token = '';
 let loginPromise = null;
+let lastError = '';
+
+function setLastError(message) {
+    lastError = String(message || '').slice(0, 200);
+}
+
+function getLastError() {
+    return lastError;
+}
 
 function init() {
     ready = !!config.API_BASE_URL;
@@ -39,7 +48,9 @@ function rawRequest(method, path, body, authToken) {
                 });
             },
             fail: function (err) {
-                resolve({ ok: false, status: 0, data: null, error: (err && err.errMsg) || '网络错误' });
+                const message = (err && err.errMsg) || '网络错误';
+                setLastError('请求失败：' + message);
+                resolve({ ok: false, status: 0, data: null, error: message });
             },
         });
     });
@@ -50,7 +61,10 @@ function getCode() {
     return new Promise(function (resolve) {
         wx.login({
             success: function (res) { resolve(res.code || ''); },
-            fail: function () { resolve(''); },
+            fail: function (err) {
+                setLastError('微信登录失败：' + ((err && err.errMsg) || '未知错误'));
+                resolve('');
+            },
         });
     });
 }
@@ -62,13 +76,15 @@ function ensureToken(force) {
     if (loginPromise) return loginPromise;
 
     loginPromise = getCode().then(function (code) {
-        if (!code) return '';
+        if (!code) { setLastError('微信登录未返回 code'); return ''; }
         return rawRequest('POST', '/api/auth/login', { code: code }).then(function (res) {
             if (res.ok && res.data && res.data.success && res.data.token) {
                 token = res.data.token;
+                setLastError('');
                 try { wx.setStorageSync(TOKEN_KEY, token); } catch (error) {}
                 return token;
             }
+            setLastError('服务器登录失败：' + ((res.data && res.data.error) || (res.error) || ('HTTP ' + res.status)));
             return '';
         });
     }).then(function (result) {
@@ -123,4 +139,5 @@ module.exports = {
     getState: getState,
     putState: putState,
     family: family,
+    getLastError: getLastError,
 };
