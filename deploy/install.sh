@@ -8,6 +8,7 @@
 #   APP_DIR=/opt/family-ledger   仓库目录
 #   PORT=3000                    后端监听端口（仅本机）
 #   API_DOMAIN=www.spearhuang.cn 用于 Nginx include 的域名
+#   API_PREFIX=ledger-api        独立路径前缀（官网 /api/ 已被机器人占用，不可覆盖）
 #   SKIP_NGINX=1                 不改动 Nginx，只起后端服务
 
 set -euo pipefail
@@ -16,6 +17,7 @@ APP_DIR="${APP_DIR:-/opt/family-ledger}"
 SERVER_DIR="$APP_DIR/server"
 PORT="${PORT:-3000}"
 API_DOMAIN="${API_DOMAIN:-www.spearhuang.cn}"
+API_PREFIX="${API_PREFIX:-ledger-api}"
 SERVICE_NAME="family-ledger-api"
 SNIPPET="/etc/nginx/snippets/family-ledger-api.conf"
 
@@ -99,8 +101,11 @@ else
     mkdir -p /etc/nginx/snippets
     cat > "$SNIPPET" <<EOF
 # 记账猫咪自建后端反代（由 deploy/install.sh 生成）
-location /api/ {
-    proxy_pass http://127.0.0.1:$PORT;
+# 重要：www.spearhuang.cn 的 /api/ 已被官网机器人 jiali-ark-website-bot 占用，
+# 不可覆盖。改用独立前缀 /$API_PREFIX/，proxy_pass 尾部斜杠会剥掉该前缀，
+# 转发到后端的仍是 /api/...，因此服务端路由无需任何改动。
+location /$API_PREFIX/ {
+    proxy_pass http://127.0.0.1:$PORT/;
     proxy_set_header Host \$host;
     proxy_set_header X-Real-IP \$remote_addr;
     proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
@@ -134,9 +139,9 @@ EOF
 fi
 
 log "6/6 通过域名验证"
-RESULT=$(curl -sk --max-time 8 -o /tmp/fl-health.json -w "%{http_code}" "https://$API_DOMAIN/api/health" 2>/dev/null || echo "000")
+RESULT=$(curl -sk --max-time 8 -o /tmp/fl-health.json -w "%{http_code}" "https://$API_DOMAIN/$API_PREFIX/api/health" 2>/dev/null || echo "000")
 if [ "$RESULT" = "200" ]; then
-    echo "    https://$API_DOMAIN/api/health -> 200 $(cat /tmp/fl-health.json)"
+    echo "    https://$API_DOMAIN/$API_PREFIX/api/health -> 200 $(cat /tmp/fl-health.json)"
 else
     echo "    ！域名校验返回 $RESULT（可能是 DNS/证书/防火墙，或 Nginx 片段未挂载）"
 fi
@@ -146,8 +151,10 @@ cat <<EOF
 部署完成。接下来 3 步：
   1) 微信公众平台 → 开发管理 → 开发设置 → 服务器域名 → request 合法域名，添加：
        https://$API_DOMAIN
+     （合法域名只填域名，路径前缀不用填）
   2) 小程序 utils/api-config.js 改成：
-       const API_BASE_URL = 'https://$API_DOMAIN';
+       const API_BASE_URL = 'https://$API_DOMAIN/$API_PREFIX';
+     注意必须带 /$API_PREFIX 前缀，直接填域名会撞上官网机器人的 /api/。
   3) 云开发控制台导出 3 个集合到 $SERVER_DIR/migration/ 后执行：
        cd $SERVER_DIR && node migrate.js --dry-run && node migrate.js
 

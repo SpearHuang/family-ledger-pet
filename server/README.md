@@ -68,50 +68,46 @@ pm2 save && pm2 startup
 
 ### 2. HTTPS / Nginx 反代（推荐）
 
+> 实际部署请用 [`deploy/install.sh`](../deploy/install.sh)，它会自动生成片段、备份配置、`nginx -t` 校验后再挂装。下面是原理说明。
+
+**重要**：`www.spearhuang.cn` 的 `/api/` 已被官网机器人 `jiali-ark-website-bot` 占用，且证书 SAN 只有 `spearhuang.cn` / `www.spearhuang.cn`（没有 api 子域），所以复用现有域名 + 独立路径前缀：
+
 ```nginx
-server {
-    listen 443 ssl http2;
-    server_name api.yourdomain.com;      # 已备案域名
+# 加进 www.spearhuang.cn 现有 server { } 块内
+include snippets/family-ledger-api.conf;
 
-    ssl_certificate     /etc/letsencrypt/live/api.yourdomain.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/api.yourdomain.com/privkey.pem;
-    ssl_protocols       TLSv1.2 TLSv1.3;
-
-    client_max_body_size 2m;             # 账本 state 可能较大
-
-    location /api/ {
-        proxy_pass         http://127.0.0.1:3000;
-        proxy_set_header   Host $host;
-        proxy_set_header   X-Real-IP $remote_addr;
-        proxy_http_version 1.1;
-    }
-}
-server {
-    listen 80;
-    server_name api.yourdomain.com;
-    return 301 https://$host$request_uri;
+# /etc/nginx/snippets/family-ledger-api.conf
+location /ledger-api/ {
+    proxy_pass         http://127.0.0.1:3000/;   # 尾部斜杠剥掉 /ledger-api/
+    proxy_set_header   Host $host;
+    proxy_set_header   X-Real-IP $remote_addr;
+    proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_http_version 1.1;
+    client_max_body_size 2m;                     # 账本 state 可能较大
 }
 ```
+
+`/ledger-api/api/health` 经反代后到后端仍是 `/api/health`，**服务端路由零改动**，官网 `/api/health` 也保持原样。若用全新域名 `api.yourdomain.com`（自有证书、已备案），则可直接用 `location /api/ { proxy_pass http://127.0.0.1:3000; }`。
 
 ### 3. 小程序后台配置 request 合法域名
 
 微信公众平台 → 开发管理 → 开发设置 → 服务器域名 → **request 合法域名** 添加：
 
 ```
-https://api.yourdomain.com
+https://www.spearhuang.cn
 ```
 
-要求：已 ICP 备案、有效 HTTPS 证书（TLS 1.2+）、不能用 IP、不能是 localhost。配置后重新编译/发布小程序才生效。
+只填域名，路径前缀不用填。要求：已 ICP 备案、有效 HTTPS 证书（TLS 1.2+）、不能用 IP、不能是 localhost。配置后重新编译/发布小程序才生效。
 
 ### 4. 小程序端填地址
 
-编辑 `utils/api-config.js`：
+编辑 `utils/api-config.js`（仓库中已按实际域名填好）：
 
 ```js
-const API_BASE_URL = 'https://api.yourdomain.com';
+const API_BASE_URL = 'https://www.spearhuang.cn/ledger-api';
 ```
 
-留空则自动降级为纯本地记账（不请求任何服务器）。
+**必须带 `/ledger-api`**，只填域名会撞上官网机器人的 `/api/`。留空则自动降级为纯本地记账（不请求任何服务器）。
 
 ## 五、迁移云开发存量数据
 

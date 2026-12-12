@@ -9,10 +9,11 @@
 | 公网 IP | `47.108.215.105` |
 | Web 服务 | nginx/1.20.1 |
 | 已备案域名 | `www.spearhuang.cn`（现有公司官网） |
-| HTTPS 证书 | Let's Encrypt，CN=`www.spearhuang.cn`，有效至 2027-02-22 |
-| 方案 | 复用现有域名与证书，在 www 的 server 块加 `location /api/` 反代到本机 3000 端口 |
+| HTTPS 证书 | Let's Encrypt，SAN 仅 `spearhuang.cn` / `www.spearhuang.cn`，有效至 2027-02-22 |
+| **路径冲突** | `www.spearhuang.cn` 的 `/api/` **已被官网机器人 `jiali-ark-website-bot` 占用**（`/api/health` 返回 `{"ok":true,"service":"jiali-ark-website-bot"}`），不可覆盖 |
+| 方案 | 复用现有域名与证书，在 www 的 server 块加 `location /ledger-api/` → `proxy_pass http://127.0.0.1:3000/`（尾部斜杠剥掉前缀，后端仍收到 `/api/...`） |
 
-这样**不用申请新子域、不用新证书、不用重新备案**。小程序 `API_BASE_URL` 填 `https://www.spearhuang.cn` 即可（客户端会拼 `/api/...`）。
+这样**不用申请新子域、不用新证书、不用重新备案**，也不影响官网现有机器人服务。小程序 `API_BASE_URL` 必须填 `https://www.spearhuang.cn/ledger-api`（客户端会再拼 `/api/...`，最终 `/ledger-api/api/...`）；mp 后台 request 合法域名仍只填 `https://www.spearhuang.cn`。
 
 ## 一键部署（在服务器上执行，需 root）
 
@@ -30,10 +31,22 @@ WX_APPSECRET=你的AppSecret bash deploy/install.sh
 APP_DIR=/opt/family-ledger      # 仓库目录
 PORT=3000                      # 后端监听端口（仅 127.0.0.1）
 API_DOMAIN=www.spearhuang.cn   # 挂装 include 的域名
+API_PREFIX=ledger-api          # 独立路径前缀，避免撞官网 /api/
 SKIP_NGINX=1                   # 只起后端，Nginx 自己配
 ```
 
 幂等：重复执行不会重复插入 include；已有 `.env` 时不覆盖。
+
+### 已部署过一次后的更新 / 修复
+
+仓库更新后（例如修复 Nginx 路径冲突），在服务器上执行：
+
+```bash
+cd /opt/family-ledger && git pull
+WX_APPSECRET=你的AppSecret bash deploy/install.sh
+```
+
+脚本会重写 `/etc/nginx/snippets/family-ledger-api.conf`（覆盖旧片段），重新 `nginx -t` + reload，旧片段的 `location /api/` 冲突自动消失。
 
 ## 首次接入前置条件
 
@@ -73,7 +86,7 @@ AppSecret 是 AppID `wx35b9c4c5213772b6` 配套的**开发者密码**，服务�
 ## 部署后还要做的 3 件事
 
 1. **mp 后台**：微信公众平台 → 开发管理 → 开发设置 → 服务器域名 → request 合法域名，添加 `https://www.spearhuang.cn`。必须已备案、有效证书、TLS 1.2+，不能用 IP。
-2. **小程序端**：`utils/api-config.js` 改 `const API_BASE_URL = 'https://www.spearhuang.cn';`（留空 = 纯本地模式，不会请求服务器）。改完重新编译、真机预览验证。
+2. **小程序端**：`utils/api-config.js` 已填 `const API_BASE_URL = 'https://www.spearhuang.cn/ledger-api';`（留空 = 纯本地模式）。**必须带 `/ledger-api`**，直接填域名会撞上官网机器人。改完重新编译、真机预览验证。
 3. **迁移存量数据**：云开发控制台导出 `user_states`、`families`、`family_records` 三个集合到 `server/migration/`，然后
    ```bash
    cd /opt/family-ledger/server
@@ -87,7 +100,8 @@ AppSecret 是 AppID `wx35b9c4c5213772b6` 配套的**开发者密码**，服务�
 systemctl status family-ledger-api
 systemctl restart family-ledger-api
 journalctl -u family-ledger-api -f
-curl -sk https://www.spearhuang.cn/api/health
+curl -sk https://www.spearhuang.cn/ledger-api/api/health   # 自建后端
+curl -sk https://www.spearhuang.cn/api/health               # 官网机器人，应保持原样
 ```
 
 - 数据文件：`/opt/family-ledger/server/data/db.json`（JSON 持久化，建议定时备份）
