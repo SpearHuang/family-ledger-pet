@@ -35,5 +35,7 @@ module.exports = {
     DATA_DIR: process.env.DATA_DIR || path.join(__dirname, 'data'),
     TOKEN_TTL: Number(process.env.TOKEN_TTL || 7 * 24 * 60 * 60 * 1000),
     MAX_BODY: Number(process.env.MAX_BODY || 2 * 1024 * 1024),
+    // 后台管理系统密钥；留空则整个 /admin 入口禁用（防止裸奔泄露用户账目）
+    ADMIN_TOKEN: process.env.ADMIN_TOKEN || '',
     DEV_MODE: DEV_MODE,
 };

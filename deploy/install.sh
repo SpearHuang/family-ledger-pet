@@ -37,6 +37,8 @@ log "2/6 生成服务端 .env"
 mkdir -p "$SERVER_DIR/data" "$SERVER_DIR/migration"
 ENV_FILE="$SERVER_DIR/.env"
 if [ -n "${WX_APPSECRET:-}" ]; then
+    # 重跑本脚本覆盖 .env 时保留已配置的后台管理密钥
+    EXISTING_ADMIN_TOKEN=$(grep '^ADMIN_TOKEN=' "$ENV_FILE" 2>/dev/null | head -1 | cut -d= -f2-)
     cat > "$ENV_FILE" <<EOF
 WX_APPID=${WX_APPID:-wx35b9c4c5213772b6}
 WX_APPSECRET=$WX_APPSECRET
@@ -44,6 +46,7 @@ PORT=$PORT
 HOST=127.0.0.1
 NODE_ENV=production
 EOF
+    [ -n "$EXISTING_ADMIN_TOKEN" ] && echo "ADMIN_TOKEN=$EXISTING_ADMIN_TOKEN" >> "$ENV_FILE"
     chmod 600 "$ENV_FILE"
     echo "    已写入 $ENV_FILE（权限 600，已加入 .gitignore）"
 else

@@ -46,7 +46,21 @@ cd /opt/family-ledger && git pull
 WX_APPSECRET=你的AppSecret bash deploy/install.sh
 ```
 
-脚本会重写 `/etc/nginx/snippets/family-ledger-api.conf`（覆盖旧片段），重新 `nginx -t` + reload，旧片段的 `location /api/` 冲突自动消失。
+脚本会重写 `/etc/nginx/snippets/family-ledger-api.conf`（覆盖旧片段），重新 `nginx -t` + reload，旧片段的 `location /api/` 冲突自动消失。重跑时已在 `.env` 中的 `ADMIN_TOKEN` 会被保留，不会导致后台密钥丢失。
+
+### 启用后台管理系统
+
+后端自带一个只读数据后台（用户、账目统计、家庭共享、CSV 导出），直接聚合 `db.json`，不需要 MySQL。启用只需 `.env` 里加一个密钥：
+
+```bash
+cd /opt/family-ledger && git pull
+KEY=$(node -e 'console.log(require("crypto").randomBytes(32).toString("base64url"))')
+grep -q '^ADMIN_TOKEN=' server/.env || echo "ADMIN_TOKEN=$KEY" >> server/.env
+systemctl restart family-ledger-api
+curl -s -o /dev/null -w "admin=%{http_code}\n" http://127.0.0.1:3000/admin
+```
+
+访问 `https://www.spearhuang.cn/ledger-api/admin` 输入密钥登录。密钥**不要写进仓库或本文档**，只保存在服务器 `.env`（权限 600）与本地密码管理器。未配置密钥时入口返回 503，不会暴露任何数据。接口清单见 [`server/README.md`](../server/README.md) 第七节。
 
 ## 首次接入前置条件
 

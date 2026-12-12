@@ -26,7 +26,9 @@ server/
 ├── lib/
 │   ├── store.js       # JSON 持久化（串行写 + 原子替换）
 │   ├── wx.js          # code2Session / access_token / 小程序码
-│   └── family.js      # 家庭共享全部 action（从云函数迁移）
+│   ├── family.js      # 家庭共享全部 action（从云函数迁移）
+│   └── admin.js       # 后台统计聚合（只读）
+├── admin.html         # 后台管理页面（原生 HTML/JS，零依赖）
 ├── data/db.json       # 运行时数据（自动生成，已忽略）
 ├── migration/         # 放云开发导出的 JSON（已忽略）
 └── .env               # 密钥（自己创建，已忽略）
@@ -138,7 +140,39 @@ node migrate.js               # 真正导入（幂等，可重复跑）
 `/api/family` 支持的 action（与云函数完全相同）：
 `createFamily`、`joinFamily`、`getMyFamily`、`leaveFamily`、`updateMyName`、`addRecord`、`deleteRecord`、`getRecords`、`getTrialQrcode`。
 
-## 七、上线检查清单
+## 七、后台管理系统
+
+`db.json` 里已有全部数据，后台直接遍历内存对象做聚合，零依赖、无需数据库。
+
+**启用方式**：在 `server/.env` 里加一项（留空则整个 `/admin` 入口禁用）：
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"   # 生成密钥
+echo 'ADMIN_TOKEN=生成的密钥' >> /opt/family-ledger/server/.env
+systemctl restart family-ledger-api
+```
+
+访问 `https://www.spearhuang.cn/ledger-api/admin`，输入密钥登录。Nginx 无需改动：`proxy_pass` 会剥掉 `/ledger-api/`，页面落到后端 `/admin`。
+
+鉴权设计：密钥只在服务端，用 `timingSafeEqual` 比较；登录成功后下发 `HttpOnly; Secure; SameSite=Strict` 的会话 Cookie（12 小时），后续接口只认服务端内存里的 session，密钥不落到浏览器存储。未登录访问任何统计接口一律 401，未配置密钥时整个入口 503。
+
+| 端点 | 返回 |
+|---|---|
+| `GET /admin` | 管理页面（静态 HTML，不含数据） |
+| `POST /admin/api/login` | 校验密钥、下发会话 Cookie |
+| `POST /admin/api/logout` | 注销会话 |
+| `GET /admin/api/overview` | 用户数、活跃数、账目数、收支总额、数据文件大小 |
+| `GET /admin/api/users` | 用户列表（openid 脱敏、账目数、等级金币、最近记账） |
+| `GET /admin/api/user?id=<openid>` | 单用户账目明细与成长信息 |
+| `GET /admin/api/stats` | 近 30 天趋势、按月汇总、分类/渠道占比、金额分布 |
+| `GET /admin/api/families` | 家庭列表、成员数、家庭账目汇总 |
+| `GET /admin/api/export.csv` | 导出全部账目 CSV |
+
+页面包含总览、用户、账目统计、家庭共享四个模块，点击用户行可展开明细。所有渲染做了 HTML 转义，账目备注不会造成 XSS。
+
+**性能边界**：聚合是同步遍历内存对象，当前规模（几万条内）毫秒级；数据涨到几十 MB 后应改为定时预聚合或迁移到 MySQL。
+
+## 八、上线检查清单
 
 - [ ] `WX_APPSECRET` 只在服务器 `.env`，未进 git、未写进小程序代码
 - [ ] `WX_DEV_MODE` 已关闭，`NODE_ENV=production`
@@ -147,14 +181,15 @@ node migrate.js               # 真正导入（幂等，可重复跑）
 - [ ] `utils/api-config.js` 填的是 https 域名
 - [ ] 云数据已导入并核对 `data/db.json`
 - [ ] `data/db.json` 有定期备份（`cp` 或 cron）
+- [ ] 后台 `ADMIN_TOKEN` 只在服务器 `.env`，未进 git；后台入口已登录验证
 - [ ] 开发者工具「不校验合法域名」已关掉，真机预览验证过
 
-## 八、回滚与降级
+## 九、回滚与降级
 
 - **服务挂了**：小程序端 `utils/api.js` 请求失败不抛异常，`cloud-sync` 静默降级为纯本地记账，家庭共享会给出明确错误提示，不会出现白屏或崩溃。
 - **要回退云开发**：把 `utils/api-config.js` 的 `API_BASE_URL` 置空即为纯本地；彻底回退云函数需还原 `utils/cloud-sync.js` / `utils/family-cloud.js` 与 `project.config.json` 的 `cloudfunctionRoot`（git 历史里有）。
 
-## 九、合规提醒
+## 十、合规提醒
 
 - 自建服务器承载了用户生成内容（家庭名称、成员昵称、账目备注），建议接入微信 `msgSecCheck` 做内容安全检测。
 - 之前的审核拒绝原因是「个人主体 + 社交-笔记类目」（UGC 记录与分享），**换服务器不会消除该问题**，家庭共享与全局转发仍在，类目整改需单独处理。
