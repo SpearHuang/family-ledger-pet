@@ -64,7 +64,6 @@ function enableShareMenu() {
 App({
     globalData: {
         appName: '记账猫咪',
-        loginCode: '',
         ledgerTodayMode: false,
         // 启动同步门闩：页面必须等它完成后再决定是否进入新手引导。
         // 真机首次打开时本地 storage 是空的，若不同步等待会被误判成新用户。
@@ -77,17 +76,9 @@ App({
     onLaunch() {
         enableShareMenu();
 
-        // 只做静默登录，不获取头像昵称；账本同步由 cloud-sync 走自建 HTTPS 服务。
-        try {
-            wx.login({
-                success: (res) => {
-                    this.globalData.loginCode = res.code || '';
-                },
-                fail: () => {},
-            });
-        } catch (error) {
-            // 模拟器或体验环境下 login 不可用时，不影响本地记账功能。
-        }
+        // 注意：此处不要再额外调用 wx.login。每次 wx.login 都会让上一次的 code 失效，
+        // 与 api.js 的 ensureToken 并发调用会造成 code2Session 偶发失败（真机上尤其明显）。
+        // 登录凭证统一由 utils/api.js 的 getCode() 获取。
 
         // 云端同步（自建服务）：未配置地址或初始化失败时静默降级为纯本地。
         const ready = cloudSync.init();

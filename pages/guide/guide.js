@@ -37,8 +37,10 @@ Page({
             if (err) {
                 wx.showModal({
                     title: '云端同步失败',
-                    content: err + '\n当前为纯本地模式，云端账本暂未恢复。',
+                    content: err + '\n\n当前为纯本地模式，云端账本暂未恢复。修改域名配置后可点下方重试。',
                     showCancel: false,
+                    confirmText: '重试同步',
+                    success: (r) => { if (r.confirm) this.retrySync(); },
                 });
             }
         };
@@ -134,6 +136,25 @@ Page({
             wx.reLaunch({ url: '/pages/index/index' });
             self.setData({ step: 0 });
         }, 600);
+    },
+
+    retrySync() {
+        const cloudSync = require('../../utils/cloud-sync');
+        const app = getApp();
+        app.globalData.syncSettled = false;
+        wx.showToast({ title: '正在重新同步', icon: 'loading', duration: 8000 });
+        app.globalData.syncReady = cloudSync.pullAndApply().then((result) => {
+            wx.hideToast();
+            app.globalData.syncSettled = true;
+            app.globalData.syncResult = result || { applied: false };
+            app.globalData.syncError = cloudSync.getLastError();
+            if ((result && result.applied) || store.getState().onboarded) {
+                wx.switchTab({ url: '/pages/index/index' });
+            } else {
+                wx.showToast({ title: '仍无法连接云端', icon: 'none' });
+            }
+            return result;
+        });
     },
 
     goPrivacy() {
