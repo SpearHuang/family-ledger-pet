@@ -90,7 +90,8 @@ App({
         this.globalData.syncReady = cloudSync.pullAndApply().then((result) => {
             this.globalData.syncSettled = true;
             this.globalData.syncResult = result || { applied: false };
-            this.globalData.syncError = cloudSync.getLastError();
+            // applied 表示云端账本已拉回并落地，此时任何残留错误都视为过期，不弹窗。
+            this.globalData.syncError = (result && result.applied) ? '' : cloudSync.getLastError();
             if (result && result.applied) {
                 try {
                     const pages = getCurrentPages();

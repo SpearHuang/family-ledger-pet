@@ -147,7 +147,7 @@ Page({
             wx.hideToast();
             app.globalData.syncSettled = true;
             app.globalData.syncResult = result || { applied: false };
-            app.globalData.syncError = cloudSync.getLastError();
+            app.globalData.syncError = (result && result.applied) ? '' : cloudSync.getLastError();
             if ((result && result.applied) || store.getState().onboarded) {
                 wx.switchTab({ url: '/pages/index/index' });
             } else {

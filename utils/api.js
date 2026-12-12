@@ -41,6 +41,9 @@ function rawRequest(method, path, body, authToken) {
             },
             timeout: 12000,
             success: function (res) {
+                // 只要有一次请求成功，就说明域名已放行；清掉上一次失败留下的陈旧错误，
+                // 避免弹窗显示「url not in domain list」这种过期状态。
+                if (res.statusCode >= 200 && res.statusCode < 300) setLastError('');
                 resolve({
                     ok: res.statusCode >= 200 && res.statusCode < 300,
                     status: res.statusCode,
