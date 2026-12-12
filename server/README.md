@@ -2,6 +2,8 @@
 
 把小程序从微信云开发迁移到自有服务器。Node.js 零依赖，JSON 文件持久化。
 
+> **一键部署**：服务器上执行 `git clone https://github.com/SpearHuang/family-ledger-pet.git /opt/family-ledger && cd /opt/family-ledger && WX_APPSECRET=xxx bash deploy/install.sh`，详见 [`deploy/README.md`](../deploy/README.md)。下方为手工分步说明。
+
 ## 一、云开发 → 自建服务对照
 
 | 原云开发 | 自建服务 |
